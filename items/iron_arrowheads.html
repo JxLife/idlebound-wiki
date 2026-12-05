@@ -8,8 +8,10 @@
 <link rel="icon" href="../favicon.png">
 <link rel="canonical" href="https://jxlife.github.io/idlebound-wiki/items/iron_arrowheads.html">
 <link rel="stylesheet" href="../style.css">
+<script>(() => { let t = null; try { t = localStorage.getItem('idlebound_wiki_theme'); } catch {} if (t !== 'refined') document.documentElement.classList.add('theme-modern'); })();</script>
 </head>
 <body>
+<div class="wiki-theme" role="group" aria-label="Theme"><button type="button" data-theme="modern">Modern</button><button type="button" data-theme="refined">Refined</button></div>
 <div class="wiki-shell">
   <aside class="wiki-nav">
     <a class="wiki-logo" href="../index.html"><img src="../logo.png" alt="IdleBound"><span>Wiki</span></a>
@@ -35,15 +37,16 @@
       <a class="wiki-nav-link" href="../slayer.html">Slayer</a>
       <a class="wiki-nav-link" href="../diaries.html">Diaries</a>
       <a class="wiki-nav-link" href="../achievements.html">Achievements</a>
+      <a class="wiki-nav-link" href="../prices.html" data-market-nav hidden>Grand Market</a>
     </nav>
-    <div class="wiki-nav-footer">Version: v0.8.0.10</div>
+    <div class="wiki-nav-footer">Version: v0.8.0.11</div>
   </aside>
   <main class="wiki-main">
 <div class="wiki-title-row"><span class="icon-emoji" style="font-size:51px">🔺</span><h1>Greyiron Arrowheads</h1></div><p class="wiki-sub">Resource · Tier 2</p><div class="wiki-scroll"><table class="wiki-table"><thead><tr><th>Property</th><th>Value</th></tr></thead>
 <tbody><tr><td>Value</td><td>16 coins</td></tr>
-<tr><td>Sells for</td><td>2 coins each</td></tr>
+<tr><td>Sells for</td><td>2 coins each (shops stop buying once the Grand Market opens)</td></tr>
 <tr><td>High Alchemy</td><td>2 coins</td></tr>
-<tr><td>Market price</td><td>6 coins (a guide for trading; shops and High Alchemy pay far less)</td></tr>
+<tr><td>Market price</td><td><span data-market-item="iron_arrowheads">Set by players on the Grand Market (see it in the game)</span></td></tr>
 <tr><td>Stacks</td><td>Yes</td></tr></tbody></table></div><h2>Dropped by</h2><div class="wiki-scroll"><table class="wiki-table"><thead><tr><th>Monster</th><th class="num">Level</th><th class="num">Amount</th><th class="num">Chance</th></tr></thead>
 <tbody><tr><td><a class="item-link" href="../monsters/bandit_lookout.html"><img class="icon-img" src="../assets/Monsters/bandit_lookout.png" width="28" height="28" alt="" loading="lazy"> Bandit Lookout</a></td><td class="num">17</td><td class="num">1–5</td><td class="num">Uncommon (1 in 20)</td></tr></tbody></table></div><h2>Made by</h2><div class="wiki-scroll"><table class="wiki-table"><thead><tr><th>Recipe</th><th>Level</th><th>Needs</th></tr></thead>
 <tbody><tr><td><a href="../recipes.html#smith_iron_arrowheads">⚒️ Smith Greyiron Arrowheads</a></td><td><a href="../skills.html#forging">🔨 Forging</a> 15</td><td><a class="item-link" href="../items/iron_bar.html"><img class="icon-img" src="../assets/Items/iron_bar.png" width="28" height="28" alt="" loading="lazy"> Greyiron Bar</a></td></tr></tbody></table></div><h2>Used to make</h2><div class="wiki-scroll"><table class="wiki-table"><thead><tr><th>Recipe</th><th>Level</th><th class="num">Amount</th></tr></thead>
@@ -51,7 +54,7 @@
 <footer class="wiki-footer"><a class="wiki-footer-btn" href="../privacy.html">Privacy</a><a class="wiki-footer-btn" href="../terms.html">Terms</a></footer>
   </main>
 </div>
-<script>window.WIKI_ROOT = "..";</script>
+<script>window.WIKI_ROOT = ".."; window.WIKI_SERVER = "https://idlebound.reallynxlive.workers.dev";</script>
 <script src="../wiki.js"></script>
 </body>
 </html>

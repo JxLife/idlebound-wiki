@@ -8,8 +8,10 @@
 <link rel="icon" href="./favicon.png">
 <link rel="canonical" href="https://jxlife.github.io/idlebound-wiki/achievements.html">
 <link rel="stylesheet" href="./style.css">
+<script>(() => { let t = null; try { t = localStorage.getItem('idlebound_wiki_theme'); } catch {} if (t !== 'refined') document.documentElement.classList.add('theme-modern'); })();</script>
 </head>
 <body>
+<div class="wiki-theme" role="group" aria-label="Theme"><button type="button" data-theme="modern">Modern</button><button type="button" data-theme="refined">Refined</button></div>
 <div class="wiki-shell">
   <aside class="wiki-nav">
     <a class="wiki-logo" href="./index.html"><img src="./logo.png" alt="IdleBound"><span>Wiki</span></a>
@@ -35,8 +37,9 @@
       <a class="wiki-nav-link" href="./slayer.html">Slayer</a>
       <a class="wiki-nav-link" href="./diaries.html">Diaries</a>
       <a class="wiki-nav-link active" href="./achievements.html">Achievements</a>
+      <a class="wiki-nav-link" href="./prices.html" data-market-nav hidden>Grand Market</a>
     </nav>
-    <div class="wiki-nav-footer">Version: v0.8.0.10</div>
+    <div class="wiki-nav-footer">Version: v0.8.0.11</div>
   </aside>
   <main class="wiki-main">
 <h1>Achievements</h1><p>65 achievements, which also unlock on Steam.</p><h2>Getting started</h2><div class="wiki-scroll"><table class="wiki-table"><thead><tr><th>Achievement</th><th>How</th><th>Tier</th></tr></thead>
@@ -99,7 +102,7 @@
 <tbody><tr id="boss_set"><td>Dressed to Kill</td><td>Wear a full Draken, Miasmic or Dellwarden set.</td><td>🥇 Gold</td></tr>
 <tr id="millionaire"><td>Millionaire</td><td>Have 1,000,000 coins.</td><td>🥈 Silver</td></tr>
 <tr id="coins_10m"><td>Ten Million</td><td>Have 10,000,000 coins.</td><td>🥇 Gold</td></tr>
-<tr id="sold_10000"><td>Merchant</td><td>Sell 10,000 items.</td><td>🥈 Silver</td></tr>
+<tr id="sold_10000"><td>Merchant</td><td>Sell 10,000 items to shops or on the Grand Market.</td><td>🥈 Silver</td></tr>
 <tr id="in_the_zone"><td>In the Zone</td><td>Hit 5 skill checks in a row in any skill.</td><td>🥉 Bronze</td></tr>
 <tr id="sleepwalker"><td>Sleepwalker</td><td>Come back to 8 hours of offline progress.</td><td>🥉 Bronze</td></tr>
 <tr id="first_death"><td>❔ Hidden</td><td><span class="wiki-muted">Find it to see what it is.</span></td><td>🥉 Bronze</td></tr>
@@ -108,7 +111,7 @@
 <footer class="wiki-footer"><a class="wiki-footer-btn" href="./privacy.html">Privacy</a><a class="wiki-footer-btn" href="./terms.html">Terms</a></footer>
   </main>
 </div>
-<script>window.WIKI_ROOT = ".";</script>
+<script>window.WIKI_ROOT = "."; window.WIKI_SERVER = "https://idlebound.reallynxlive.workers.dev";</script>
 <script src="./wiki.js"></script>
 </body>
 </html>

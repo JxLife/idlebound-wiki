@@ -8,8 +8,10 @@
 <link rel="icon" href="./favicon.png">
 <link rel="canonical" href="https://jxlife.github.io/idlebound-wiki/privacy.html">
 <link rel="stylesheet" href="./style.css">
+<script>(() => { let t = null; try { t = localStorage.getItem('idlebound_wiki_theme'); } catch {} if (t !== 'refined') document.documentElement.classList.add('theme-modern'); })();</script>
 </head>
 <body>
+<div class="wiki-theme" role="group" aria-label="Theme"><button type="button" data-theme="modern">Modern</button><button type="button" data-theme="refined">Refined</button></div>
 <div class="wiki-shell">
   <aside class="wiki-nav">
     <a class="wiki-logo" href="./index.html"><img src="./logo.png" alt="IdleBound"><span>Wiki</span></a>
@@ -35,11 +37,12 @@
       <a class="wiki-nav-link" href="./slayer.html">Slayer</a>
       <a class="wiki-nav-link" href="./diaries.html">Diaries</a>
       <a class="wiki-nav-link" href="./achievements.html">Achievements</a>
+      <a class="wiki-nav-link" href="./prices.html" data-market-nav hidden>Grand Market</a>
     </nav>
-    <div class="wiki-nav-footer">Version: v0.8.0.10</div>
+    <div class="wiki-nav-footer">Version: v0.8.0.11</div>
   </aside>
   <main class="wiki-main">
-<h1>Privacy Policy</h1><p class="wiki-sub">Last updated 1 December 2026.</p><div class="wiki-legal-toc"><b>Contents</b><ol><li><a href="#summary">At a glance</a></li><li><a href="#who">Who we are</a></li><li><a href="#collect">What we collect</a></li><li><a href="#use">How we use it</a></li><li><a href="#public">What other players can see</a></li><li><a href="#share">Services we use and when we share</a></li><li><a href="#keep">How long we keep it</a></li><li><a href="#choices">Your choices and rights</a></li><li><a href="#children">Children</a></li><li><a href="#where">Where your information is processed</a></li><li><a href="#security">Security</a></li><li><a href="#changes">Changes to this policy</a></li><li><a href="#contact">Contact us</a></li></ol></div><h2 id="summary">At a glance</h2>
+<h1>Privacy Policy</h1><p class="wiki-sub">Last updated 4 December 2026.</p><div class="wiki-legal-toc"><b>Contents</b><ol><li><a href="#summary">At a glance</a></li><li><a href="#who">Who we are</a></li><li><a href="#collect">What we collect</a></li><li><a href="#use">How we use it</a></li><li><a href="#public">What other players can see</a></li><li><a href="#share">Services we use and when we share</a></li><li><a href="#keep">How long we keep it</a></li><li><a href="#choices">Your choices and rights</a></li><li><a href="#children">Children</a></li><li><a href="#where">Where your information is processed</a></li><li><a href="#security">Security</a></li><li><a href="#changes">Changes to this policy</a></li><li><a href="#contact">Contact us</a></li></ol></div><h2 id="summary">At a glance</h2>
 <p>IdleBound is a desktop idle RPG played through Steam. Your Steam account is your login, and your character is saved on our server. We use what we keep to run the game, show the hiscores and other players' cards, keep the game fair and help players who need support. We don't show ads, we don't use analytics or tracking, and we never sell personal information.</p>
 <h2 id="who">Who we are</h2>
 <p>IdleBound is made and run by its independent developer (“we”, “us”). This policy covers the IdleBound game, its online server, this wiki and the IdleBound Discord bot. Steam, Discord and the other services named below have their own privacy policies for what they handle themselves.</p>
@@ -49,7 +52,7 @@
 <li><b>Whether your Steam account owns the game</b> (or plays it through Family Sharing), used only for referral rewards.</li>
 <li><b>Your character's name</b>, which you choose and which other players see.</li>
 <li><b>Sign-in tokens</b> that keep you signed in for up to 7 days.</li>
-<li><b>When you were last online</b>, the game version you use and which zone you are in (for the online counts on the world map).</li></ul>
+<li><b>When you were last online</b>, the game version you use and which zone you are in and what you are doing there (for the online counts on the world map, which never show names).</li></ul>
 <h3>Your character and progress</h3><ul>
 <li><b>Your save:</b> skills and XP, items, bank, coins, equipment, quests, achievements, pets, collection log, appearance, settings that travel with your character, your friends and blocked players, and a log of your recent actions (the last 300, such as items moved, bought or sold, deaths, travel and actions finished) that staff use to answer support questions and look into cheating.</li>
 <li><b>Hiscores:</b> your levels, XP, achievement points and weekly XP gains.</li>
@@ -82,7 +85,9 @@
 <ul>
 <li>Your character's name, levels, XP, total level, achievement points, rank, title, gear, appearance and portrait, clan and tag, game mode (Lone Wolf), when you started, and whether you're online.</li>
 <li>Your Discord username, if you linked Discord and chose to show it.</li>
+<li>Your player log on your card: how many of each monster you've killed, how many times you've gathered from each node, how many of each thing you've made, and the rare drops and pets the server rolled for you (with the kill or action of the first and the date). It's on by default, and you can hide it in Settings → Community.</li>
 <li>What you say in public, clan and party chat.</li>
+<li>Grand Market prices and amounts: anyone, on this wiki too, can see what items sold for and how many changed hands each day, never who bought or sold them.</li>
 <li>Posts by the IdleBound Discord bot in our Discord server about milestones, rare drops, clan projects and dungeon clears, which name your character.</li></ul>
 <h2 id="share">Services we use and when we share</h2>
 <ul>
@@ -103,6 +108,7 @@
 <ul>
 <li><b>Reset your character</b> any time from Settings → Account in the game.</li>
 <li><b>Show or hide your Discord username</b> in Settings → Community, or unlink Discord there.</li>
+<li><b>Show or hide your player log</b> (kills, gathering and crafts) on your card in Settings → Community.</li>
 <li><b>Ask us</b> for a copy of what we hold about you, to correct it, or to delete your account entirely (your save, backups, hiscores and PC records). Contact us as described below. We may keep moderation records after a deletion so a banned player can't simply start again.</li></ul>
 <p>Depending on where you live, you may have further rights over your information, including to object to how we use it or to complain to your local data protection authority.</p>
 <h2 id="children">Children</h2>
@@ -118,7 +124,7 @@
 <footer class="wiki-footer"><a class="wiki-footer-btn" href="./privacy.html">Privacy</a><a class="wiki-footer-btn" href="./terms.html">Terms</a></footer>
   </main>
 </div>
-<script>window.WIKI_ROOT = ".";</script>
+<script>window.WIKI_ROOT = "."; window.WIKI_SERVER = "https://idlebound.reallynxlive.workers.dev";</script>
 <script src="./wiki.js"></script>
 </body>
 </html>

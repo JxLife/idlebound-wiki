@@ -8,8 +8,10 @@
 <link rel="icon" href="./favicon.png">
 <link rel="canonical" href="https://jxlife.github.io/idlebound-wiki/terms.html">
 <link rel="stylesheet" href="./style.css">
+<script>(() => { let t = null; try { t = localStorage.getItem('idlebound_wiki_theme'); } catch {} if (t !== 'refined') document.documentElement.classList.add('theme-modern'); })();</script>
 </head>
 <body>
+<div class="wiki-theme" role="group" aria-label="Theme"><button type="button" data-theme="modern">Modern</button><button type="button" data-theme="refined">Refined</button></div>
 <div class="wiki-shell">
   <aside class="wiki-nav">
     <a class="wiki-logo" href="./index.html"><img src="./logo.png" alt="IdleBound"><span>Wiki</span></a>
@@ -35,11 +37,12 @@
       <a class="wiki-nav-link" href="./slayer.html">Slayer</a>
       <a class="wiki-nav-link" href="./diaries.html">Diaries</a>
       <a class="wiki-nav-link" href="./achievements.html">Achievements</a>
+      <a class="wiki-nav-link" href="./prices.html" data-market-nav hidden>Grand Market</a>
     </nav>
-    <div class="wiki-nav-footer">Version: v0.8.0.10</div>
+    <div class="wiki-nav-footer">Version: v0.8.0.11</div>
   </aside>
   <main class="wiki-main">
-<h1>Terms of Service</h1><p class="wiki-sub">Last updated 1 December 2026.</p><div class="wiki-legal-toc"><b>Contents</b><ol><li><a href="#agree">Agreeing to these terms</a></li><li><a href="#early">Early Access</a></li><li><a href="#account">Your account</a></li><li><a href="#conduct">Rules of conduct</a></li><li><a href="#fair">Fair play checks</a></li><li><a href="#virtual">Items and coins</a></li><li><a href="#content">What you post</a></li><li><a href="#moderation">Moderation</a></li><li><a href="#service">The game and its server</a></li><li><a href="#ip">Our content</a></li><li><a href="#warranty">No warranty and limits on liability</a></li><li><a href="#end">Ending your use</a></li><li><a href="#changes">Changes to these terms</a></li><li><a href="#contact">Contact us</a></li></ol></div><h2 id="agree">Agreeing to these terms</h2>
+<h1>Terms of Service</h1><p class="wiki-sub">Last updated 4 December 2026.</p><div class="wiki-legal-toc"><b>Contents</b><ol><li><a href="#agree">Agreeing to these terms</a></li><li><a href="#early">Early Access</a></li><li><a href="#account">Your account</a></li><li><a href="#conduct">Rules of conduct</a></li><li><a href="#fair">Fair play checks</a></li><li><a href="#virtual">Items and coins</a></li><li><a href="#content">What you post</a></li><li><a href="#moderation">Moderation</a></li><li><a href="#service">The game and its server</a></li><li><a href="#ip">Our content</a></li><li><a href="#warranty">No warranty and limits on liability</a></li><li><a href="#end">Ending your use</a></li><li><a href="#changes">Changes to these terms</a></li><li><a href="#contact">Contact us</a></li></ol></div><h2 id="agree">Agreeing to these terms</h2>
 <p>By playing IdleBound or using its online features, Discord server or this wiki, you agree to these Terms of Service and our <a href="privacy.html">Privacy Policy</a>. If you don't agree, please don't play. Steam's own terms also apply to your Steam account and your purchase.</p>
 <h2 id="early">Early Access</h2>
 <p>IdleBound is in Early Access: things change, break and get rebalanced, and features may be added or removed. Progress made during Early Access may be wiped when the game fully launches.</p>
@@ -80,7 +83,7 @@
 <footer class="wiki-footer"><a class="wiki-footer-btn" href="./privacy.html">Privacy</a><a class="wiki-footer-btn" href="./terms.html">Terms</a></footer>
   </main>
 </div>
-<script>window.WIKI_ROOT = ".";</script>
+<script>window.WIKI_ROOT = "."; window.WIKI_SERVER = "https://idlebound.reallynxlive.workers.dev";</script>
 <script src="./wiki.js"></script>
 </body>
 </html>

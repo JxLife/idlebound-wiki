@@ -8,8 +8,10 @@
 <link rel="icon" href="../favicon.png">
 <link rel="canonical" href="https://jxlife.github.io/idlebound-wiki/items/briarhide_vambraces.html">
 <link rel="stylesheet" href="../style.css">
+<script>(() => { let t = null; try { t = localStorage.getItem('idlebound_wiki_theme'); } catch {} if (t !== 'refined') document.documentElement.classList.add('theme-modern'); })();</script>
 </head>
 <body>
+<div class="wiki-theme" role="group" aria-label="Theme"><button type="button" data-theme="modern">Modern</button><button type="button" data-theme="refined">Refined</button></div>
 <div class="wiki-shell">
   <aside class="wiki-nav">
     <a class="wiki-logo" href="../index.html"><img src="../logo.png" alt="IdleBound"><span>Wiki</span></a>
@@ -35,23 +37,24 @@
       <a class="wiki-nav-link" href="../slayer.html">Slayer</a>
       <a class="wiki-nav-link" href="../diaries.html">Diaries</a>
       <a class="wiki-nav-link" href="../achievements.html">Achievements</a>
+      <a class="wiki-nav-link" href="../prices.html" data-market-nav hidden>Grand Market</a>
     </nav>
-    <div class="wiki-nav-footer">Version: v0.8.0.10</div>
+    <div class="wiki-nav-footer">Version: v0.8.0.11</div>
   </aside>
   <main class="wiki-main">
 <div class="wiki-title-row"><img class="icon-img" src="../assets/Items/briarhide_vambraces.png" width="64" height="64" alt="" loading="lazy"><h1 class="r-uncommon">Briarhide Vambraces</h1></div><p class="wiki-sub">Equipment · Gloves · Ranged · Uncommon</p><div class="wiki-scroll"><table class="wiki-table"><thead><tr><th>Property</th><th>Value</th></tr></thead>
-<tbody><tr><td>Needs Marksmanship level</td><td>20</td></tr>
-<tr><td>Bonuses</td><td>Defence +3 · Ranged attack +1</td></tr>
+<tbody><tr><td>Needs Marksmanship level</td><td>30</td></tr>
+<tr><td>Bonuses</td><td>Attack -3 · Strength -1 · Defence +5 · Ranged attack +2 · Magic attack -3 · Magic damage -0.015</td></tr>
 <tr><td>Value</td><td>1,096 coins</td></tr>
-<tr><td>Sells for</td><td>137 coins each</td></tr>
+<tr><td>Sells for</td><td>137 coins each (shops stop buying once the Grand Market opens)</td></tr>
 <tr><td>High Alchemy</td><td>191 coins</td></tr>
-<tr><td>Market price</td><td>840 coins (a guide for trading; shops and High Alchemy pay far less)</td></tr>
+<tr><td>Market price</td><td><span data-market-item="briarhide_vambraces">Set by players on the Grand Market (see it in the game)</span></td></tr>
 <tr><td>Stacks</td><td>No</td></tr></tbody></table></div><h2>Made by</h2><div class="wiki-scroll"><table class="wiki-table"><thead><tr><th>Recipe</th><th>Level</th><th>Needs</th></tr></thead>
 <tbody><tr><td><a href="../recipes.html#craft_briarhide_vambraces">💎 Craft Briarhide Vambraces</a></td><td><a href="../skills.html#artifice">💎 Artifice</a> 45</td><td><span class="item-qty"><a class="item-link" href="../items/briar_hide.html"><img class="icon-img" src="../assets/Items/briar_hide.png" width="28" height="28" alt="" loading="lazy"> Briar Hide</a> ×4</span></td></tr></tbody></table></div>
 <footer class="wiki-footer"><a class="wiki-footer-btn" href="../privacy.html">Privacy</a><a class="wiki-footer-btn" href="../terms.html">Terms</a></footer>
   </main>
 </div>
-<script>window.WIKI_ROOT = "..";</script>
+<script>window.WIKI_ROOT = ".."; window.WIKI_SERVER = "https://idlebound.reallynxlive.workers.dev";</script>
 <script src="../wiki.js"></script>
 </body>
 </html>

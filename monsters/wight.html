@@ -8,8 +8,10 @@
 <link rel="icon" href="../favicon.png">
 <link rel="canonical" href="https://jxlife.github.io/idlebound-wiki/monsters/wight.html">
 <link rel="stylesheet" href="../style.css">
+<script>(() => { let t = null; try { t = localStorage.getItem('idlebound_wiki_theme'); } catch {} if (t !== 'refined') document.documentElement.classList.add('theme-modern'); })();</script>
 </head>
 <body>
+<div class="wiki-theme" role="group" aria-label="Theme"><button type="button" data-theme="modern">Modern</button><button type="button" data-theme="refined">Refined</button></div>
 <div class="wiki-shell">
   <aside class="wiki-nav">
     <a class="wiki-logo" href="../index.html"><img src="../logo.png" alt="IdleBound"><span>Wiki</span></a>
@@ -35,8 +37,9 @@
       <a class="wiki-nav-link" href="../slayer.html">Slayer</a>
       <a class="wiki-nav-link" href="../diaries.html">Diaries</a>
       <a class="wiki-nav-link" href="../achievements.html">Achievements</a>
+      <a class="wiki-nav-link" href="../prices.html" data-market-nav hidden>Grand Market</a>
     </nav>
-    <div class="wiki-nav-footer">Version: v0.8.0.10</div>
+    <div class="wiki-nav-footer">Version: v0.8.0.11</div>
   </aside>
   <main class="wiki-main">
 <div class="wiki-title-row"><img class="icon-img" src="../assets/Monsters/wight.png" width="72" height="72" alt="" loading="lazy"><h1>Wight</h1></div><p class="wiki-sub">Level 65 · <a href="../zones.html#bleakhaven">🏚️ Bleakhaven Ruins</a></p><div class="wiki-scroll"><table class="wiki-table"><thead><tr><th>Property</th><th>Value</th></tr></thead>
@@ -57,7 +60,7 @@
 <footer class="wiki-footer"><a class="wiki-footer-btn" href="../privacy.html">Privacy</a><a class="wiki-footer-btn" href="../terms.html">Terms</a></footer>
   </main>
 </div>
-<script>window.WIKI_ROOT = "..";</script>
+<script>window.WIKI_ROOT = ".."; window.WIKI_SERVER = "https://idlebound.reallynxlive.workers.dev";</script>
 <script src="../wiki.js"></script>
 </body>
 </html>
