@@ -69,6 +69,9 @@ p { color: var(--text2); }
 .wiki-nav-link { padding: 7px 10px; border-radius: 8px; color: var(--text2); font-weight: 600; font-size: 14px; }
 .wiki-nav-link:hover { background: var(--bg3); color: var(--text); text-decoration: none; }
 .wiki-nav-link.active { background: var(--bg3); color: var(--text); box-shadow: inset 3px 0 0 var(--accent); }
+.wiki-play { display: flex; align-items: center; justify-content: center; gap: 7px; text-align: center; padding: 8px 10px; border-radius: 8px; font-size: 13px; font-weight: 600; background: var(--accent); color: #14100C; text-decoration: none; }
+.wiki-play .btn-ic { width: 17px; height: 17px; flex: none; }
+.wiki-play:hover { background: color-mix(in srgb, var(--accent) 85%, white); text-decoration: none; }
 .wiki-nav-footer { margin-top: auto; font-size: 11px; color: var(--text3); line-height: 1.5; }
 
 .wiki-search { position: relative; }
