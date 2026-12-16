@@ -206,20 +206,48 @@
   if (!known || Date.now() - known.at > 36e5) get('?item=_').then(d => showNav(d.open)).catch(() => {});
 })();
 
-// XP table: XP needed from a level (or an exact XP) to a target level.
+// XP table: XP needed from a level (or an exact XP) to a target level, and how many of each way to train a skill that takes.
 (function () {
   const box = document.getElementById('xp-calc');
   if (!box) return;
-  const T = box.dataset.xp.split(',').map(Number);
-  const from = document.getElementById('xp-from'), have = document.getElementById('xp-have'), to = document.getElementById('xp-to'), out = document.getElementById('xp-need');
-  const fmt = n => n.toLocaleString('en-US');
+  const T = box.dataset.xp.split(',').map(Number), rate = Number(box.dataset.rate) || 1, tickMs = Number(box.dataset.tick) || 600;
+  const $ = id => document.getElementById(id);
+  const from = $('xp-from'), have = $('xp-have'), to = $('xp-to'), out = $('xp-need'), sub = $('xp-sub'), skill = $('xp-skill'), sort = $('xp-sort'), ea = $('xp-ea'), later = $('xp-later'), list = $('xp-methods');
+  const methods = JSON.parse($('xp-methods-data').textContent);
+  const rows = [...document.querySelectorAll('.xp-table tbody tr')];
+  const fmt = n => Math.round(n).toLocaleString('en-US');
+  const levelOf = xp => { let l = 1; while (l < 99 && T[l + 1] <= xp) l++; return l; };
+  const qty = (m, n) => m.map(i => `${i.h} ×${fmt(i.q * n)}`).join('<br>') || '–';
+  const dur = ms => { const m = Math.round(ms / 60000); return m < 60 ? `${Math.max(1, m)} min` : m < 60 * 48 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${Math.floor(m / 1440)}d ${Math.floor(m % 1440 / 60)}h`; };
   const show = () => {
     have.value = have.value.replace(/\D/g, '');
-    const xp = have.value ? Number(have.value) : T[Number(from.value)];
-    const target = T[Number(to.value)];
-    out.textContent = xp >= target ? `You already have level ${to.value}.` : `${fmt(target - xp)} XP to level ${to.value}.`;
+    const xp = have.value ? Math.min(Number(have.value), T[99]) : T[Number(from.value)];
+    const now = levelOf(xp), goal = Number(to.value), target = T[goal], need = target - xp;
+    out.innerHTML = need <= 0 ? `You already have level ${goal}.` : `<b>${fmt(need)} XP</b> from level ${now} to level ${goal}`;
+    sub.textContent = now >= 99 ? '' : `Next level (${now + 1}) in ${fmt(T[now + 1] - xp)} XP${now + 1 < 99 ? ` · 99 in ${fmt(T[99] - xp)} XP` : ''}.`;
+    for (const r of rows) { const l = Number(r.dataset.l); r.classList.toggle('xp-range', l > now && l <= goal); r.classList.toggle('xp-here', l === now); }
+    const sk = skill.value;
+    if (!sk || need <= 0) { list.hidden = true; list.innerHTML = ''; return; }
+    const mult = ea?.checked ? rate : 1;
+    const plan = methods.filter(m => m.s === sk && m.l <= (later.checked ? goal : now)).map(m => {
+      const n = Math.ceil(need / (m.x * mult));
+      return { m, n, ms: n * (m.t || 0) * tickMs };
+    });
+    const by = { level: (a, b) => b.m.l - a.m.l || a.n - b.n, actions: (a, b) => a.n - b.n, time: (a, b) => a.ms - b.ms }[sort.value];
+    plan.sort(by);
+    list.hidden = false;
+    list.innerHTML = plan.length ? `<div class="wiki-scroll"><table class="wiki-table xp-plan"><thead><tr><th>Method</th><th class="num">Level</th><th class="num">XP each</th><th class="num">Actions</th><th class="num">Time</th><th>Needs</th><th>Gets</th></tr></thead><tbody>${plan.map(({ m, n, ms }) =>
+      `<tr${m.l > now ? ' class="xp-later"' : ''}><td>${m.n}${m.p ? ` <span class="wiki-muted">(prestige ${m.p})</span>` : ''}</td><td class="num">${m.l}</td><td class="num">${(Math.round(m.x * mult * 10) / 10).toLocaleString('en-US')}</td><td class="num"><b>${fmt(n)}</b></td><td class="num">${ms ? dur(ms) : '–'}</td><td>${m.needs ? qty(m.needs, n) : '–'}</td><td>${qty(m.gets || [], n)}</td></tr>`).join('')}</tbody></table></div>
+      <p class="wiki-muted">Time is at base speed, before tools, boosts and missed actions. ${later.checked ? 'Faded rows unlock on the way; their counts are as if you trained the whole way with them.' : ''}</p>`
+      : `<p class="wiki-muted">Nothing trains this skill at level ${now} yet.</p>`;
   };
-  from.addEventListener('change', () => { have.value = ''; show(); });
-  [have, to].forEach(el => el.addEventListener('input', show));
+  from.addEventListener('change', () => { have.value = ''; if (Number(to.value) <= Number(from.value)) to.value = String(Math.min(99, Number(from.value) + 1)); show(); });
+  for (const b of box.querySelectorAll('[data-goal]')) b.addEventListener('click', () => {
+    const now = levelOf(have.value ? Number(have.value) : T[Number(from.value)]), g = b.dataset.goal;
+    to.value = String(g === '99' ? 99 : Math.min(99, now + (g === 'next' ? 1 : Number(g))));
+    show();
+  });
+  for (const r of rows) r.addEventListener('click', () => { to.value = r.dataset.l; show(); box.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  [have, to, skill, sort, ea, later].forEach(el => { el?.addEventListener('input', show); el?.addEventListener('change', show); });
   show();
 })();

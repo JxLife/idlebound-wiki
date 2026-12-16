@@ -209,6 +209,24 @@ a.wiki-stat-card:hover { border-color: var(--accent); text-decoration: none; }
 .ge-table td:first-child { white-space: nowrap; }
 .ge-table td[data-k=spark] { padding-right: 18px; }
 
-.xp-calc { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin: 12px 0 18px; }
-.xp-calc input { width: 120px; }
-.xp-need { flex-basis: 100%; margin: 0; font-weight: 600; }
+.xp-calc { display: grid; gap: 14px; margin: 14px 0 18px; padding: 16px 18px; background: var(--bg3); border: 1px solid var(--border); border-radius: 12px; }
+.xp-row { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.xp-calc label { display: inline-flex; align-items: center; gap: 8px; color: var(--text2); font-size: 14px; }
+.xp-calc select, .xp-calc input[type="text"] { font: inherit; font-size: 14px; padding: 6px 9px; border-radius: 8px; border: 1px solid var(--border2); background: var(--bg2); color: var(--text); }
+.xp-calc select:focus, .xp-calc input[type="text"]:focus { outline: none; border-color: var(--accent); }
+.xp-calc input[type="text"] { width: 120px; }
+.xp-calc input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px; }
+.xp-goals { display: inline-flex; gap: 6px; }
+.xp-goals button { font: inherit; font-size: 13px; font-weight: 600; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border2); background: var(--bg4); color: var(--text); cursor: pointer; }
+.xp-goals button:hover { border-color: var(--accent); }
+.xp-result { display: grid; gap: 7px; padding: 12px 14px; border-radius: 10px; background: var(--bg2); }
+.xp-need { font-size: 17px; }
+.xp-need b { color: var(--accent); font-size: 20px; }
+#xp-methods { margin: 0 0 18px; }
+#xp-methods tr.xp-later { opacity: .55; }
+.xp-plan td:first-child { white-space: nowrap; }
+.xp-table tbody tr { cursor: pointer; }
+.xp-table tr.xp-ten td { font-weight: 700; }
+.xp-table tr.xp-range td { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.xp-table tr.xp-here td { box-shadow: inset 0 -2px 0 var(--accent); }
+@media (max-width: 700px) { .xp-plan td:first-child { white-space: normal; } }
