@@ -208,3 +208,7 @@ a.wiki-stat-card:hover { border-color: var(--accent); text-decoration: none; }
 .ge-tip { position: absolute; top: 12px; right: 52px; background: var(--bg4); border: 1px solid var(--border2); border-radius: 8px; padding: 5px 10px; font-size: 13px; color: var(--text); pointer-events: none; }
 .ge-table td:first-child { white-space: nowrap; }
 .ge-table td[data-k=spark] { padding-right: 18px; }
+
+.xp-calc { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin: 12px 0 18px; }
+.xp-calc input { width: 120px; }
+.xp-need { flex-basis: 100%; margin: 0; font-weight: 600; }

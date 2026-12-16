@@ -205,3 +205,21 @@
   if (known) showNav(known.open);
   if (!known || Date.now() - known.at > 36e5) get('?item=_').then(d => showNav(d.open)).catch(() => {});
 })();
+
+// XP table: XP needed from a level (or an exact XP) to a target level.
+(function () {
+  const box = document.getElementById('xp-calc');
+  if (!box) return;
+  const T = box.dataset.xp.split(',').map(Number);
+  const from = document.getElementById('xp-from'), have = document.getElementById('xp-have'), to = document.getElementById('xp-to'), out = document.getElementById('xp-need');
+  const fmt = n => n.toLocaleString('en-US');
+  const show = () => {
+    have.value = have.value.replace(/\D/g, '');
+    const xp = have.value ? Number(have.value) : T[Number(from.value)];
+    const target = T[Number(to.value)];
+    out.textContent = xp >= target ? `You already have level ${to.value}.` : `${fmt(target - xp)} XP to level ${to.value}.`;
+  };
+  from.addEventListener('change', () => { have.value = ''; show(); });
+  [have, to].forEach(el => el.addEventListener('input', show));
+  show();
+})();
