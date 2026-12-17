@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talents — IdleBound Wiki</title>
+<meta name="description" content="IdleBound talents: the Combat and Skilling webs, every node, its cost and effect, Creeds, and how skill levels give talent points.">
+<link rel="icon" href="./favicon.png">
+<link rel="canonical" href="https://wiki.idlebound.io/talents.html">
+<link rel="stylesheet" href="./style.css">
+<script>(() => { let t = null; try { t = localStorage.getItem('idlebound_wiki_theme'); } catch {} if (t !== 'refined') document.documentElement.classList.add('theme-modern'); })();</script>
+</head>
+<body>
+<div class="wiki-theme" role="group" aria-label="Theme"><button type="button" data-theme="modern">Modern</button><button type="button" data-theme="refined">Refined</button></div>
+<div class="wiki-shell">
+  <aside class="wiki-nav">
+    <a class="wiki-logo" href="./index.html"><img src="./logo.png" alt="IdleBound"><span>Wiki</span></a>
+    <div class="wiki-search">
+      <input id="wiki-search-input" type="text" placeholder="Search the wiki…" autocomplete="off">
+      <div id="wiki-search-results" class="wiki-search-results"></div>
+    </div>
+    <a class="wiki-play" href="https://play.idlebound.io"><svg class="btn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="4" width="13" height="9.5" rx="1.2"/><path d="M0.5 17h12"/><rect x="16" y="8" width="7" height="13" rx="1.5"/><path d="M18.8 18.3h1.4"/></svg>Play in your browser</a>
+    <nav>
+      <a class="wiki-nav-link" href="./skills.html">Skills</a>
+      <a class="wiki-nav-link active" href="./talents.html">Talents</a>
+      <a class="wiki-nav-link" href="./prestige.html">Prestige</a>
+      <a class="wiki-nav-link" href="./items/index.html">Items</a>
+      <a class="wiki-nav-link" href="./monsters/index.html">Monsters</a>
+      <a class="wiki-nav-link" href="./recipes.html">Recipes</a>
+      <a class="wiki-nav-link" href="./quests/index.html">Quests</a>
+      <a class="wiki-nav-link" href="./zones.html">Zones</a>
+      <a class="wiki-nav-link" href="./events.html">Random events</a>
+      <a class="wiki-nav-link" href="./pets.html">Pets</a>
+      <a class="wiki-nav-link" href="./expeditions.html">Raids</a>
+      <a class="wiki-nav-link" href="./dungeons.html">Dungeons</a>
+      <a class="wiki-nav-link" href="./clans.html">Clans</a>
+      <a class="wiki-nav-link" href="./town-project.html">Town Project</a>
+      <a class="wiki-nav-link" href="./magic.html">Magic</a>
+      <a class="wiki-nav-link" href="./devotion.html">Prayer</a>
+      <a class="wiki-nav-link" href="./slayer.html">Slayer</a>
+      <a class="wiki-nav-link" href="./diaries.html">Diaries</a>
+      <a class="wiki-nav-link" href="./achievements.html">Achievements</a>
+      <a class="wiki-nav-link" href="./xp.html">XP table</a>
+      <a class="wiki-nav-link" href="./prices.html" data-market-nav hidden>Grand Market</a>
+    </nav>
+    <div class="wiki-nav-footer">Version: v0.8.0.13</div>
+  </aside>
+  <main class="wiki-main">
+<h1>Talents</h1>
+<p>Talents are two webs of nodes: Combat and Skilling. Skill levels give talent points, and each node costs points. Click a node in the game to take it and the path to it; click it again to give it back. Changing talents is free, except during a fight for the combat web.</p>
+<ul class="wiki-list"><li>Node costs: gate 1, small 2, big 3, link 2, Creed 3, prestige node 4.</li><li>Creeds are trades: each gives a big bonus and takes something else away.</li><li>Three presets save a web each, and a build code copies one.</li></ul>
+<div class="wiki-jump"><a href="#points">Points</a><a href="#combat">Combat web</a><a href="#skilling">Skilling web</a><a href="#creeds">Creeds</a></div><h2 id="points">Points</h2><div class="wiki-scroll"><table class="wiki-table"><thead><tr><th>Pool</th><th>Skills</th><th>Points</th><th class="num">At 99</th></tr></thead>
+<tbody><tr><td>Melee</td><td><a href="./skills.html#swordplay">⚔️ Attack</a>, <a href="./skills.html#brawn">💪 Strength</a></td><td>1 per 6 levels past 9, in each skill</td><td class="num">30</td></tr>
+<tr><td>Ranged</td><td><a href="./skills.html#marksmanship">🏹 Marksmanship</a></td><td>1 per 3 levels past 9</td><td class="num">30</td></tr>
+<tr><td>Magic</td><td><a href="./skills.html#sorcery">🔮 Sorcery</a></td><td>1 per 3 levels past 9</td><td class="num">30</td></tr>
+<tr><td>Core</td><td><a href="./skills.html#fortitude">🛡️ Defence</a>, <a href="./skills.html#endurance">❤️ Constitution</a></td><td>1 per 6 levels past 9, in each skill</td><td class="num">30</td></tr>
+<tr><td>Each skilling branch</td><td>Its own skill</td><td>1 per 4 levels past 10, plus 2 per <a href="./prestige.html">prestige</a></td><td class="num">22 (32 at prestige 5)</td></tr></tbody></table></div><p>Points go by base level, so boosts don't add any. A link node can be paid from either of its two pools.</p><h2 id="combat">Combat web</h2><p>The Core sits in the middle with a ring of six nodes. Melee, Ranged and Magic each have a gate and three paths that end in a Creed. Party nodes sit between two wings and help in raids and dungeons; none makes kills faster.</p><h3 id="wing-core">Core</h3><div class="wiki-scroll"><table class="wiki-table"><thead><tr><th>Node</th><th>Kind</th><th class="num">Cost</th><th>Effect</th></tr></thead>
+<tbody><tr id="core_r1"><td>Ring</td><td>Small</td><td class="num">2</td><td>+2% max health</td></tr>
+<tr id="core_r2"><td>Ring</td><td>Small</td><td class="num">2</td><td>+1.5% less damage taken</td></tr>
+<tr id="core_r3"><td>Ring</td><td>Small</td><td class="num">2</td><td>+4% food healing</td></tr>
+<tr id="core_r4"><td>Ring</td><td>Small</td><td class="num">2</td><td>+10% potion and blessing time</td></tr>
+<tr id="core_r5"><td>Ring</td><td>Small</td><td class="num">2</td><td>+2% max health</td></tr>
+<tr id="core_r6"><td>Ring</td><td>Small</td><td class="num">2</td><td>+1.5% less damage taken</td></tr>
+<tr id="core_1_1"><td>Path 1, node 1</td><td>Small</td><td class="num">2</td><td>+4% food healing</td></tr>
+<tr id="core_1_2"><td>Path 1, node 2</td><td>Small</td><td class="num">2</td><td>+10% potion and blessing time</td></tr>
+<tr id="core_1_3"><td>Path 1, node 3</td><td>Big</td><td class="num">3</td><td>+8% food healing</td></tr>
+<tr id="core_2_1"><td>Path 2, node 1</td><td>Small</td><td class="num">2</td><td>+1.5% less damage taken</td></tr>
+<tr id="core_2_2"><td>Path 2, node 2</td><td>Small</td><td class="num">2</td><td>+4% food healing</td></tr>
+<tr id="core_2_3"><td>Path 2, node 3</td><td>Big</td><td class="num">3</td><td>+3.5% less damage taken</td></tr>
+<tr id="core_3_1"><td>Path 3, node 1</td><td>Small</td><td class="num">2</td><td>+2% max health</td></tr>
+<tr id="core_3_2"><td>Path 3, node 2</td><td>Small</td><td class="num">2</td><td>+10% potion and blessing time</td></tr>
+<tr id="core_3_3"><td>Path 3, node 3</td><td>Big</td><td class="num">3</td><td>+4.5% max health</td></tr>
+<tr id="core_1_c"><td>Creed of the Glutton</td><td>Creed</td><td class="num">3</td><td>+20% food healing, -5% max health</td></tr>
+<tr id="core_2_c"><td>Creed of the Fortress</td><td>Creed</td><td class="num">3</td><td>+8% less damage taken, -10% food healing</td></tr>
+<tr id="core_3_c"><td>Creed of the Vigil</td><td>Creed</td><td class="num">3</td><td>+8% max health, -15% potion and blessing time</td></tr></tbody></table></div><h3 id="wing-melee">Melee</h3><div class="wiki-scroll"><table class="wiki-table"><thead><tr><th>Node</th><th>Kind</th><th class="num">Cost</th><th>Effect</th></tr></thead>
+<tbody><tr id="melee_gate"><td>Gate</td><td>Gate</td><td class="num">1</td><td>+1% melee damage</td></tr>
+<tr id="melee_1_1"><td>Path 1, node 1</td><td>Small</td><td class="num">2</td><td>+1% melee damage</td></tr>
+<tr id="melee_1_2"><td>Path 1, node 2</td><td>Big</td><td class="num">3</td><td>+2.5% melee damage</td></tr>
+<tr id="melee_1_3"><td>Path 1, node 3</td><td>Small</td><td class="num">2</td><td>+2.5% max health</td></tr>
+<tr id="melee_1_4"><td>Path 1, node 4</td><td>Big</td><td class="num">3</td><td>+2.5% melee damage</td></tr>
+<tr id="melee_2_1"><td>Path 2, node 1</td><td>Small</td><td class="num">2</td><td>+1% melee damage</td></tr>
+<tr id="melee_2_2"><td>Path 2, node 2</td><td>Small</td><td class="num">2</td><td>+4% Slayer points</td></tr>
+<tr id="melee_2_3"><td>Path 2, node 3</td><td>Small</td><td class="num">2</td><td>+1% melee damage</td></tr>
+<tr id="melee_2_4"><td>Path 2, node 4</td><td>Big</td><td class="num">3</td><td>+2.5% melee damage</td></tr>
+<tr id="melee_3_1"><td>Path 3, node 1</td><td>Small</td><td class="num">2</td><td>+2.5% max health</td></tr>
+<tr id="melee_3_2"><td>Path 3, node 2</td><td>Small</td><td class="num">2</td><td>+3% less damage taken</td></tr>
+<tr id="melee_3_3"><td>Path 3, node 3</td><td>Big</td><td class="num">3</td><td>+3.5% max health</td></tr>
+<tr id="melee_3_4"><td>Path 3, node 4</td><td>Small</td><td class="num">2</td><td>+1% melee damage</td></tr>
+<tr id="melee_1_c"><td>Creed of the Berserker</td><td>Creed</td><td class="num">3</td><td>+4% melee damage, -15% food healing</td></tr>
+<tr id="melee_2_c"><td>Creed of the Executioner</td><td>Creed</td><td class="num">3</td><td>+2% melee damage, +15% Slayer points, -5% max health</td></tr>
+<tr id="melee_3_c"><td>Creed of the Bulwark</td><td>Creed</td><td class="num">3</td><td>+8% less damage taken, -3% melee damage</td></tr></tbody></table></div><h3 id="wing-ranged">Ranged</h3><div class="wiki-scroll"><table class="wiki-table"><thead><tr><th>Node</th><th>Kind</th><th class="num">Cost</th><th>Effect</th></tr></thead>
+<tbody><tr id="ranged_gate"><td>Gate</td><td>Gate</td><td class="num">1</td><td>+1% ranged damage</td></tr>
+<tr id="ranged_1_1"><td>Path 1, node 1</td><td>Small</td><td class="num">2</td><td>+1% ranged damage</td></tr>
+<tr id="ranged_1_2"><td>Path 1, node 2</td><td>Small</td><td class="num">2</td><td>+6% chance to keep an arrow</td></tr>
+<tr id="ranged_1_3"><td>Path 1, node 3</td><td>Big</td><td class="num">3</td><td>+2% ranged damage</td></tr>
+<tr id="ranged_1_4"><td>Path 1, node 4</td><td>Big</td><td class="num">3</td><td>+2% ranged damage</td></tr>
+<tr id="ranged_2_1"><td>Path 2, node 1</td><td>Small</td><td class="num">2</td><td>+6% chance to keep an arrow</td></tr>
+<tr id="ranged_2_2"><td>Path 2, node 2</td><td>Big</td><td class="num">3</td><td>+10% chance to keep an arrow</td></tr>
+<tr id="ranged_2_3"><td>Path 2, node 3</td><td>Small</td><td class="num">2</td><td>+1% ranged damage</td></tr>
+<tr id="ranged_2_4"><td>Path 2, node 4</td><td>Small</td><td class="num">2</td><td>+4% Slayer points</td></tr>
+<tr id="ranged_3_1"><td>Path 3, node 1</td><td>Small</td><td class="num">2</td><td>+1% ranged damage</td></tr>
+<tr id="ranged_3_2"><td>Path 3, node 2</td><td>Small</td><td class="num">2</td><td>+2% less damage taken</td></tr>
+<tr id="ranged_3_3"><td>Path 3, node 3</td><td>Big</td><td class="num">3</td><td>+2% ranged damage</td></tr>
+<tr id="ranged_3_4"><td>Path 3, node 4</td><td>Small</td><td class="num">2</td><td>+4% Slayer points</td></tr>
+<tr id="ranged_1_c"><td>Creed of the Deadeye</td><td>Creed</td><td class="num">3</td><td>+4% ranged damage, -5% chance to keep an arrow</td></tr>
+<tr id="ranged_2_c"><td>Creed of the Full Quiver</td><td>Creed</td><td class="num">3</td><td>+20% chance to keep an arrow, -2% ranged damage</td></tr>
+<tr id="ranged_3_c"><td>Creed of the Stalker</td><td>Creed</td><td class="num">3</td><td>+2% ranged damage, +15% Slayer points, -4% less damage taken</td></tr></tbody></table></div><h3 id="wing-magic">Magic</h3><div class="wiki-scroll"><table class="wiki-table"><thead><tr><th>Node</th><th>Kind</th><th class="num">Cost</th><th>Effect</th></tr></thead>
+<tbody><tr id="magic_gate"><td>Gate</td><td>Gate</td><td class="num">1</td><td>+1% magic damage</td></tr>
+<tr id="magic_1_1"><td>Path 1, node 1</td><td>Small</td><td class="num">2</td><td>+1% magic damage</td></tr>
+<tr id="magic_1_2"><td>Path 1, node 2</td><td>Small</td><td class="num">2</td><td>+6% chance to keep a spell&#39;s runes</td></tr>
+<tr id="magic_1_3"><td>Path 1, node 3</td><td>Big</td><td class="num">3</td><td>+2% magic damage</td></tr>
+<tr id="magic_1_4"><td>Path 1, node 4</td><td>Big</td><td class="num">3</td><td>+2% magic damage</td></tr>
+<tr id="magic_2_1"><td>Path 2, node 1</td><td>Small</td><td class="num">2</td><td>+6% chance to keep a spell&#39;s runes</td></tr>
+<tr id="magic_2_2"><td>Path 2, node 2</td><td>Big</td><td class="num">3</td><td>+10% chance to keep a spell&#39;s runes</td></tr>
+<tr id="magic_2_3"><td>Path 2, node 3</td><td>Small</td><td class="num">2</td><td>+1% magic damage</td></tr>
+<tr id="magic_2_4"><td>Path 2, node 4</td><td>Small</td><td class="num">2</td><td>+6% potion and blessing time</td></tr>
+<tr id="magic_3_1"><td>Path 3, node 1</td><td>Small</td><td class="num">2</td><td>+1% magic damage</td></tr>
+<tr id="magic_3_2"><td>Path 3, node 2</td><td>Small</td><td class="num">2</td><td>+6% potion and blessing time</td></tr>
+<tr id="magic_3_3"><td>Path 3, node 3</td><td>Big</td><td class="num">3</td><td>+2% magic damage</td></tr>
+<tr id="magic_3_4"><td>Path 3, node 4</td><td>Small</td><td class="num">2</td><td>+4% Slayer points</td></tr>
+<tr id="magic_1_c"><td>Creed of the Ember</td><td>Creed</td><td class="num">3</td><td>+4% magic damage, -5% chance to keep a spell&#39;s runes</td></tr>
+<tr id="magic_2_c"><td>Creed of the Wellspring</td><td>Creed</td><td class="num">3</td><td>+20% chance to keep a spell&#39;s runes, -2% magic damage</td></tr>
+<tr id="magic_3_c"><td>Creed of the Scholar</td><td>Creed</td><td class="num">3</td><td>+20% potion and blessing time, -4% max health</td></tr></tbody></table></div><h3 id="party">Party nodes</h3><div class="wiki-scroll"><table class="wiki-table"><thead><tr><th>Node</th><th>Paid from</th><th class="num">Cost</th><th>Effect</th></tr></thead>
+<tbody><tr id="party_melee_ranged"><td>Tomb Breaker</td><td>Melee or Ranged</td><td class="num">2</td><td>+1 press when breaking an entombed teammate out (raids), +2% less damage taken in dungeons</td></tr>
+<tr id="party_ranged_magic"><td>Field Medic</td><td>Ranged or Magic</td><td class="num">2</td><td>+20% health for a teammate you revive (raids), +2% less damage taken in dungeons</td></tr>
+<tr id="party_magic_melee"><td>Steady Footing</td><td>Magic or Melee</td><td class="num">2</td><td>+25% less damage from a big attack you don&#39;t dodge (raids), +3% less damage taken in dungeons</td></tr></tbody></table></div><h2 id="skilling">Skilling web</h2>
+<p>Every gathering and production skill that can prestige has a branch: a gate, two paths that each end in a Creed, and a prestige node past both. Link nodes join neighbouring branches. Some nodes need prestige in the skill (shown in the game as a Roman numeral):</p>
+<ul class="wiki-list"><li>The first two nodes of each path: none.</li><li>Each path's 3rd node and the link nodes: prestige 1.</li><li>Each path's 4th node: prestige 2.</li><li>The Creeds: prestige 3.</li><li>The prestige node: prestige 4.</li></ul><div class="wiki-jump"><a href="#branch-runecrafting">Runecrafting</a><a href="#branch-excavation">Mining</a><a href="#branch-forging">Forging</a><a href="#branch-artifice">Artifice</a><a href="#branch-hunter">Hunter</a><a href="#branch-angling">Fishing</a><a href="#branch-cuisine">Cooking</a><a href="#branch-alchemy">Alchemy</a><a href="#branch-herbalism">Herbalism</a><a href="#branch-lumbering">Lumbering</a><a href="#branch-fletching">Fletching</a></div><h3 id="branch-runecrafting"><a href="./skills.html#runecrafting">💫 Runecrafting</a></h3><div class="wiki-scroll"><table class="wiki-table"><thead><tr><th>Node</th><th>Kind</th><th class="num">Cost</th><th>Prestige</th><th>Effect</th></tr></thead>
+<tbody><tr id="runecrafting_gate"><td>Gate</td><td>Gate</td><td class="num">1</td><td>–</td><td>+0.3% chance of one extra (Runecrafting)</td></tr>
+<tr id="runecrafting_1_1"><td>Path 1, node 1</td><td>Small</td><td class="num">2</td><td>–</td><td>+0.7% chance to keep the materials (Runecrafting)</td></tr>
+<tr id="runecrafting_1_2"><td>Path 1, node 2</td><td>Small</td><td class="num">2</td><td>–</td><td>+15% more time on skill checks (Runecrafting)</td></tr>
+<tr id="runecrafting_1_3"><td>Path 1, node 3</td><td>Big</td><td class="num">3</td><td>1</td><td>+1.1% chance to keep the materials (Runecrafting)</td></tr>
+<tr id="runecrafting_1_4"><td>Path 1, node 4</td><td>Small</td><td class="num">2</td><td>2</td><td>+0.6% chance of one extra (Runecrafting)</td></tr>
+<tr id="runecrafting_2_1"><td>Path 2, node 1</td><td>Small</td><td class="num">2</td><td>–</td><td>+1.2% chance of one extra (Runecrafting)</td></tr>
+<tr id="runecrafting_2_2"><td>Path 2, node 2</td><td>Small</td><td class="num">2</td><td>–</td><td>+0.7% chance to keep the materials (Runecrafting)</td></tr>
+<tr id="runecrafting_2_3"><td>Path 2, node 3</td><td>Big</td><td class="num">3</td><td>1</td><td>+1.1% chance to keep the materials (Runecrafting)</td></tr>
+<tr id="runecrafting_2_4"><td>Path 2, node 4</td><td>Big</td><td class="num">3</td><td>2</td><td>+0.75% chance to keep the materials (Runecrafting)</td></tr>
+<tr id="runecrafting_1_c"><td>Creed of Thrift</td><td>Creed</td><td class="num">3</td><td>3</td><td>+8% chance to keep the materials (Runecrafting), -5% speed (Runecrafting)</td></tr>
+<tr id="runecrafting_2_c"><td>Creed of Plenty</td><td>Creed</td><td class="num">3</td><td>3</td><td>+7% chance of one extra (Runecrafting), -5% speed (Runecrafting)</td></tr>
+<tr id="runecrafting_star"><td>Ring</td><td>Prestige node</td><td class="num">4</td><td>4</td><td>+1.5% chance to keep the materials (Runecrafting)</td></tr></tbody></table></div><h3 id="branch-excavation"><a href="./skills.html#excavation">⛏️ Mining</a></h3><div class="wiki-scroll"><table class="wiki-table"><thead><tr><th>Node</th><th>Kind</th><th class="num">Cost</th><th>Prestige</th><th>Effect</th></tr></thead>
+<tbody><tr id="excavation_gate"><td>Gate</td><td>Gate</td><td class="num">1</td><td>–</td><td>+0.6% chance of one extra (Mining)</td></tr>
+<tr id="excavation_1_1"><td>Path 1, node 1</td><td>Small</td><td class="num">2</td><td>–</td><td>+1% chance of one extra (Mining)</td></tr>
+<tr id="excavation_1_2"><td>Path 1, node 2</td><td>Small</td><td class="num">2</td><td>–</td><td>+15% more time on skill checks (Mining), +25% longer before a strange bundle goes (Mining)</td></tr>
+<tr id="excavation_1_3"><td>Path 1, node 3</td><td>Big</td><td class="num">3</td><td>1</td><td>+1.5% chance of one extra (Mining)</td></tr>
+<tr id="excavation_1_4"><td>Path 1, node 4</td><td>Small</td><td class="num">2</td><td>2</td><td>+5% less tempering cost (coins and resin)</td></tr>
+<tr id="excavation_2_1"><td>Path 2, node 1</td><td>Small</td><td class="num">2</td><td>–</td><td>+20% chance a missed skill check keeps the streak (Mining)</td></tr>
+<tr id="excavation_2_2"><td>Path 2, node 2</td><td>Small</td><td class="num">2</td><td>–</td><td>+1% chance of one extra (Mining)</td></tr>
+<tr id="excavation_2_3"><td>Path 2, node 3</td><td>Big</td><td class="num">3</td><td>1</td><td>+1.5% chance of one extra (Mining)</td></tr>
+<tr id="excavation_2_4"><td>Path 2, node 4</td><td>Big</td><td class="num">3</td><td>2</td><td>+1% chance to smelt mined ore into a bar</td></tr>
+<tr id="excavation_1_c"><td>Creed of Plenty</td><td>Creed</td><td class="num">3</td><td>3</td><td>+7% chance of one extra (Mining), -5% speed (Mining)</td></tr>
+<tr id="excavation_2_c"><td>Creed of the Prospector</td><td>Creed</td><td class="num">3</td><td>3</td><td>+4% chance to smelt mined ore into a bar, -1% chance of one extra (Mining)</td></tr>
+<tr id="excavation_star"><td>Ring</td><td>Prestige node</td><td class="num">4</td><td>4</td><td>+2% chance of one extra (Mining)</td></tr></tbody></table></div><h3 id="branch-forging"><a href="./skills.html#forging">🔨 Forging</a></h3><div class="wiki-scroll"><table class="wiki-table"><thead><tr><th>Node</th><th>Kind</th><th class="num">Cost</th><th>Prestige</th><th>Effect</th></tr></thead>
+<tbody><tr id="forging_gate"><td>Gate</td><td>Gate</td><td class="num">1</td><td>–</td><td>+0.3% chance of one extra (Forging)</td></tr>
+<tr id="forging_1_1"><td>Path 1, node 1</td><td>Small</td><td class="num">2</td><td>–</td><td>+0.7% chance to keep the materials (Forging)</td></tr>
+<tr id="forging_1_2"><td>Path 1, node 2</td><td>Small</td><td class="num">2</td><td>–</td><td>+15% more time on skill checks (Forging)</td></tr>
+<tr id="forging_1_3"><td>Path 1, node 3</td><td>Big</td><td class="num">3</td><td>1</td><td>+1.1% chance to keep the materials (Forging)</td></tr>
+<tr id="forging_1_4"><td>Path 1, node 4</td><td>Small</td><td class="num">2</td><td>2</td><td>+5% less tempering cost (coins and resin)</td></tr>
+<tr id="forging_2_1"><td>Path 2, node 1</td><td>Small</td><td class="num">2</td><td>–</td><td>+1.2% chance of one extra (Forging)</td></tr>
+<tr id="forging_2_2"><td>Path 2, node 2</td><td>Small</td><td class="num">2</td><td>–</td><td>+0.7% chance to keep the materials (Forging)</td></tr>
+<tr id="forging_2_3"><td>Path 2, node 3</td><td>Big</td><td class="num">3</td><td>1</td><td>+1.1% chance to keep the materials (Forging)</td></tr>
+<tr id="forging_2_4"><td>Path 2, node 4</td><td>Big</td><td class="num">3</td><td>2</td><td>+10% less tempering cost (coins and resin)</td></tr>
+<tr id="forging_1_c"><td>Creed of Thrift</td><td>Creed</td><td class="num">3</td><td>3</td><td>+8% chance to keep the materials (Forging), -5% speed (Forging)</td></tr>
+<tr id="forging_2_c"><td>Creed of the Forgeheart</td><td>Creed</td><td class="num">3</td><td>3</td><td>+15% less tempering cost (coins and resin), +15% higher limit on the tempering saving, -1% chance of one extra (Forging)</td></tr>
+<tr id="forging_star"><td>Ring</td><td>Prestige node</td><td class="num">4</td><td>4</td><td>+1.5% chance to keep the materials (Forging)</td></tr></tbody></table></div><h3 id="branch-artifice"><a href="./skills.html#artifice">💎 Artifice</a></h3><div class="wiki-scroll"><table class="wiki-table"><thead><tr><th>Node</th><th>Kind</th><th class="num">Cost</th><th>Prestige</th><th>Effect</th></tr></thead>
+<tbody><tr id="artifice_gate"><td>Gate</td><td>Gate</td><td class="num">1</td><td>–</td><td>+0.3% chance of one extra (Artifice)</td></tr>
+<tr id="artifice_1_1"><td>Path 1, node 1</td><td>Small</td><td class="num">2</td><td>–</td><td>+0.7% chance to keep the materials (Artifice)</td></tr>
+<tr id="artifice_1_2"><td>Path 1, node 2</td><td>Small</td><td class="num">2</td><td>–</td><td>+15% more time on skill checks (Artifice)</td></tr>
+<tr id="artifice_1_3"><td>Path 1, node 3</td><td>Big</td><td class="num">3</td><td>1</td><td>+1.1% chance to keep the materials (Artifice)</td></tr>
+<tr id="artifice_1_4"><td>Path 1, node 4</td><td>Small</td><td class="num">2</td><td>2</td><td>+10% less burning and failing</td></tr>
+<tr id="artifice_2_1"><td>Path 2, node 1</td><td>Small</td><td class="num">2</td><td>–</td><td>+1.2% chance of one extra (Artifice)</td></tr>
+<tr id="artifice_2_2"><td>Path 2, node 2</td><td>Small</td><td class="num">2</td><td>–</td><td>+0.7% chance to keep the materials (Artifice)</td></tr>
+<tr id="artifice_2_3"><td>Path 2, node 3</td><td>Big</td><td class="num">3</td><td>1</td><td>+1.1% chance to keep the materials (Artifice)</td></tr>
+<tr id="artifice_2_4"><td>Path 2, node 4</td><td>Big</td><td class="num">3</td><td>2</td><td>+0.75% chance to keep the materials (Artifice)</td></tr>
+<tr id="artifice_1_c"><td>Creed of Thrift</td><td>Creed</td><td class="num">3</td><td>3</td><td>+8% chance to keep the materials (Artifice), -5% speed (Artifice)</td></tr>
+<tr id="artifice_2_c"><td>Creed of Plenty</td><td>Creed</td><td class="num">3</td><td>3</td><td>+7% chance of one extra (Artifice), -5% speed (Artifice)</td></tr>
+<tr id="artifice_star"><td>Ring</td><td>Prestige node</td><td class="num">4</td><td>4</td><td>+1.5% chance to keep the materials (Artifice)</td></tr></tbody></table></div><h3 id="branch-hunter"><a href="./skills.html#hunter">🪤 Hunter</a></h3><div class="wiki-scroll"><table class="wiki-table"><thead><tr><th>Node</th><th>Kind</th><th class="num">Cost</th><th>Prestige</th><th>Effect</th></tr></thead>
+<tbody><tr id="hunter_gate"><td>Gate</td><td>Gate</td><td class="num">1</td><td>–</td><td>+0.6% chance of one extra (Hunter)</td></tr>
+<tr id="hunter_1_1"><td>Path 1, node 1</td><td>Small</td><td class="num">2</td><td>–</td><td>+1% chance of one extra (Hunter)</td></tr>
+<tr id="hunter_1_2"><td>Path 1, node 2</td><td>Small</td><td class="num">2</td><td>–</td><td>+15% more time on skill checks (Hunter), +25% longer before a strange bundle goes (Hunter)</td></tr>
+<tr id="hunter_1_3"><td>Path 1, node 3</td><td>Big</td><td class="num">3</td><td>1</td><td>+1.5% chance of one extra (Hunter)</td></tr>
+<tr id="hunter_1_4"><td>Path 1, node 4</td><td>Small</td><td class="num">2</td><td>2</td><td>+8% chance to keep the bait</td></tr>
+<tr id="hunter_2_1"><td>Path 2, node 1</td><td>Small</td><td class="num">2</td><td>–</td><td>+20% chance a missed skill check keeps the streak (Hunter)</td></tr>
+<tr id="hunter_2_2"><td>Path 2, node 2</td><td>Small</td><td class="num">2</td><td>–</td><td>+1% chance of one extra (Hunter)</td></tr>
+<tr id="hunter_2_3"><td>Path 2, node 3</td><td>Big</td><td class="num">3</td><td>1</td><td>+1.5% chance of one extra (Hunter)</td></tr>
+<tr id="hunter_2_4"><td>Path 2, node 4</td><td>Big</td><td class="num">3</td><td>2</td><td>+12% chance to keep the bait</td></tr>
+<tr id="hunter_1_c"><td>Creed of Plenty</td><td>Creed</td><td class="num">3</td><td>3</td><td>+7% chance of one extra (Hunter), -5% speed (Hunter)</td></tr>
+<tr id="hunter_2_c"><td>Creed of the Snare</td><td>Creed</td><td class="num">3</td><td>3</td><td>+20% chance to keep the bait, -4% speed (Hunter)</td></tr>
+<tr id="hunter_star"><td>Ring</td><td>Prestige node</td><td class="num">4</td><td>4</td><td>+2% chance of one extra (Hunter)</td></tr></tbody></table></div><h3 id="branch-angling"><a href="./skills.html#angling">🎣 Fishing</a></h3><div class="wiki-scroll"><table class="wiki-table"><thead><tr><th>Node</th><th>Kind</th><th class="num">Cost</th><th>Prestige</th><th>Effect</th></tr></thead>
+<tbody><tr id="angling_gate"><td>Gate</td><td>Gate</td><td class="num">1</td><td>–</td><td>+0.6% chance of one extra (Fishing)</td></tr>
+<tr id="angling_1_1"><td>Path 1, node 1</td><td>Small</td><td class="num">2</td><td>–</td><td>+1% chance of one extra (Fishing)</td></tr>
+<tr id="angling_1_2"><td>Path 1, node 2</td><td>Small</td><td class="num">2</td><td>–</td><td>+15% more time on skill checks (Fishing), +25% longer before a strange bundle goes (Fishing)</td></tr>
+<tr id="angling_1_3"><td>Path 1, node 3</td><td>Big</td><td class="num">3</td><td>1</td><td>+1.5% chance of one extra (Fishing)</td></tr>
+<tr id="angling_1_4"><td>Path 1, node 4</td><td>Small</td><td class="num">2</td><td>2</td><td>+15% more time on skill checks (Fishing)</td></tr>
+<tr id="angling_2_1"><td>Path 2, node 1</td><td>Small</td><td class="num">2</td><td>–</td><td>+20% chance a missed skill check keeps the streak (Fishing)</td></tr>
+<tr id="angling_2_2"><td>Path 2, node 2</td><td>Small</td><td class="num">2</td><td>–</td><td>+1% chance of one extra (Fishing)</td></tr>
+<tr id="angling_2_3"><td>Path 2, node 3</td><td>Big</td><td class="num">3</td><td>1</td><td>+1.5% chance of one extra (Fishing)</td></tr>
+<tr id="angling_2_4"><td>Path 2, node 4</td><td>Big</td><td class="num">3</td><td>2</td><td>+1% chance of one extra (Fishing)</td></tr>
+<tr id="angling_1_c"><td>Creed of Plenty</td><td>Creed</td><td class="num">3</td><td>3</td><td>+7% chance of one extra (Fishing), -5% speed (Fishing)</td></tr>
+<tr id="angling_2_c"><td>Creed of the Steady Hand</td><td>Creed</td><td class="num">3</td><td>3</td><td>+30% chance a missed skill check keeps the streak (Fishing), -1% chance of one extra (Fishing)</td></tr>
+<tr id="angling_star"><td>Ring</td><td>Prestige node</td><td class="num">4</td><td>4</td><td>+2% chance of one extra (Fishing)</td></tr></tbody></table></div><h3 id="branch-cuisine"><a href="./skills.html#cuisine">🍖 Cooking</a></h3><div class="wiki-scroll"><table class="wiki-table"><thead><tr><th>Node</th><th>Kind</th><th class="num">Cost</th><th>Prestige</th><th>Effect</th></tr></thead>
+<tbody><tr id="cuisine_gate"><td>Gate</td><td>Gate</td><td class="num">1</td><td>–</td><td>+0.3% chance of one extra (Cooking)</td></tr>
+<tr id="cuisine_1_1"><td>Path 1, node 1</td><td>Small</td><td class="num">2</td><td>–</td><td>+0.7% chance to keep the materials (Cooking)</td></tr>
+<tr id="cuisine_1_2"><td>Path 1, node 2</td><td>Small</td><td class="num">2</td><td>–</td><td>+15% more time on skill checks (Cooking)</td></tr>
+<tr id="cuisine_1_3"><td>Path 1, node 3</td><td>Big</td><td class="num">3</td><td>1</td><td>+1.1% chance to keep the materials (Cooking)</td></tr>
+<tr id="cuisine_1_4"><td>Path 1, node 4</td><td>Small</td><td class="num">2</td><td>2</td><td>+10% less burning and failing</td></tr>
+<tr id="cuisine_2_1"><td>Path 2, node 1</td><td>Small</td><td class="num">2</td><td>–</td><td>+1.2% chance of one extra (Cooking)</td></tr>
+<tr id="cuisine_2_2"><td>Path 2, node 2</td><td>Small</td><td class="num">2</td><td>–</td><td>+0.7% chance to keep the materials (Cooking)</td></tr>
+<tr id="cuisine_2_3"><td>Path 2, node 3</td><td>Big</td><td class="num">3</td><td>1</td><td>+1.1% chance to keep the materials (Cooking)</td></tr>
+<tr id="cuisine_2_4"><td>Path 2, node 4</td><td>Big</td><td class="num">3</td><td>2</td><td>+3% food healing</td></tr>
+<tr id="cuisine_1_c"><td>Creed of Thrift</td><td>Creed</td><td class="num">3</td><td>3</td><td>+8% chance to keep the materials (Cooking), -5% speed (Cooking)</td></tr>
+<tr id="cuisine_2_c"><td>Creed of the Feast</td><td>Creed</td><td class="num">3</td><td>3</td><td>+8% food healing, -4% speed (Cooking)</td></tr>
+<tr id="cuisine_star"><td>Ring</td><td>Prestige node</td><td class="num">4</td><td>4</td><td>+1.5% chance to keep the materials (Cooking)</td></tr></tbody></table></div><h3 id="branch-alchemy"><a href="./skills.html#alchemy">⚗️ Alchemy</a></h3><div class="wiki-scroll"><table class="wiki-table"><thead><tr><th>Node</th><th>Kind</th><th class="num">Cost</th><th>Prestige</th><th>Effect</th></tr></thead>
+<tbody><tr id="alchemy_gate"><td>Gate</td><td>Gate</td><td class="num">1</td><td>–</td><td>+0.3% chance of one extra (Alchemy)</td></tr>
+<tr id="alchemy_1_1"><td>Path 1, node 1</td><td>Small</td><td class="num">2</td><td>–</td><td>+0.7% chance to keep the materials (Alchemy)</td></tr>
+<tr id="alchemy_1_2"><td>Path 1, node 2</td><td>Small</td><td class="num">2</td><td>–</td><td>+15% more time on skill checks (Alchemy)</td></tr>
+<tr id="alchemy_1_3"><td>Path 1, node 3</td><td>Big</td><td class="num">3</td><td>1</td><td>+1.1% chance to keep the materials (Alchemy)</td></tr>
+<tr id="alchemy_1_4"><td>Path 1, node 4</td><td>Small</td><td class="num">2</td><td>2</td><td>+4% potion and blessing time</td></tr>
+<tr id="alchemy_2_1"><td>Path 2, node 1</td><td>Small</td><td class="num">2</td><td>–</td><td>+1.2% chance of one extra (Alchemy)</td></tr>
+<tr id="alchemy_2_2"><td>Path 2, node 2</td><td>Small</td><td class="num">2</td><td>–</td><td>+0.7% chance to keep the materials (Alchemy)</td></tr>
+<tr id="alchemy_2_3"><td>Path 2, node 3</td><td>Big</td><td class="num">3</td><td>1</td><td>+1.1% chance to keep the materials (Alchemy)</td></tr>
+<tr id="alchemy_2_4"><td>Path 2, node 4</td><td>Big</td><td class="num">3</td><td>2</td><td>+5% potion and blessing time</td></tr>
+<tr id="alchemy_1_c"><td>Creed of Thrift</td><td>Creed</td><td class="num">3</td><td>3</td><td>+8% chance to keep the materials (Alchemy), -5% speed (Alchemy)</td></tr>
+<tr id="alchemy_2_c"><td>Creed of Patience</td><td>Creed</td><td class="num">3</td><td>3</td><td>+15% potion and blessing time, -4% speed (Alchemy)</td></tr>
+<tr id="alchemy_star"><td>Ring</td><td>Prestige node</td><td class="num">4</td><td>4</td><td>+1.5% chance to keep the materials (Alchemy)</td></tr></tbody></table></div><h3 id="branch-herbalism"><a href="./skills.html#herbalism">🌿 Herbalism</a></h3><div class="wiki-scroll"><table class="wiki-table"><thead><tr><th>Node</th><th>Kind</th><th class="num">Cost</th><th>Prestige</th><th>Effect</th></tr></thead>
+<tbody><tr id="herbalism_gate"><td>Gate</td><td>Gate</td><td class="num">1</td><td>–</td><td>+0.6% chance of one extra (Herbalism)</td></tr>
+<tr id="herbalism_1_1"><td>Path 1, node 1</td><td>Small</td><td class="num">2</td><td>–</td><td>+1% chance of one extra (Herbalism)</td></tr>
+<tr id="herbalism_1_2"><td>Path 1, node 2</td><td>Small</td><td class="num">2</td><td>–</td><td>+15% more time on skill checks (Herbalism), +25% longer before a strange bundle goes (Herbalism)</td></tr>
+<tr id="herbalism_1_3"><td>Path 1, node 3</td><td>Big</td><td class="num">3</td><td>1</td><td>+1.5% chance of one extra (Herbalism)</td></tr>
+<tr id="herbalism_1_4"><td>Path 1, node 4</td><td>Small</td><td class="num">2</td><td>2</td><td>+15% more time on skill checks (Herbalism)</td></tr>
+<tr id="herbalism_2_1"><td>Path 2, node 1</td><td>Small</td><td class="num">2</td><td>–</td><td>+20% chance a missed skill check keeps the streak (Herbalism)</td></tr>
+<tr id="herbalism_2_2"><td>Path 2, node 2</td><td>Small</td><td class="num">2</td><td>–</td><td>+1% chance of one extra (Herbalism)</td></tr>
+<tr id="herbalism_2_3"><td>Path 2, node 3</td><td>Big</td><td class="num">3</td><td>1</td><td>+1.5% chance of one extra (Herbalism)</td></tr>
+<tr id="herbalism_2_4"><td>Path 2, node 4</td><td>Big</td><td class="num">3</td><td>2</td><td>+1% chance of one extra (Herbalism)</td></tr>
+<tr id="herbalism_1_c"><td>Creed of Plenty</td><td>Creed</td><td class="num">3</td><td>3</td><td>+7% chance of one extra (Herbalism), -5% speed (Herbalism)</td></tr>
+<tr id="herbalism_2_c"><td>Creed of the Steady Hand</td><td>Creed</td><td class="num">3</td><td>3</td><td>+30% chance a missed skill check keeps the streak (Herbalism), -1% chance of one extra (Herbalism)</td></tr>
+<tr id="herbalism_star"><td>Ring</td><td>Prestige node</td><td class="num">4</td><td>4</td><td>+2% chance of one extra (Herbalism)</td></tr></tbody></table></div><h3 id="branch-lumbering"><a href="./skills.html#lumbering">🪓 Lumbering</a></h3><div class="wiki-scroll"><table class="wiki-table"><thead><tr><th>Node</th><th>Kind</th><th class="num">Cost</th><th>Prestige</th><th>Effect</th></tr></thead>
+<tbody><tr id="lumbering_gate"><td>Gate</td><td>Gate</td><td class="num">1</td><td>–</td><td>+0.6% chance of one extra (Lumbering)</td></tr>
+<tr id="lumbering_1_1"><td>Path 1, node 1</td><td>Small</td><td class="num">2</td><td>–</td><td>+1% chance of one extra (Lumbering)</td></tr>
+<tr id="lumbering_1_2"><td>Path 1, node 2</td><td>Small</td><td class="num">2</td><td>–</td><td>+15% more time on skill checks (Lumbering), +25% longer before a strange bundle goes (Lumbering)</td></tr>
+<tr id="lumbering_1_3"><td>Path 1, node 3</td><td>Big</td><td class="num">3</td><td>1</td><td>+1.5% chance of one extra (Lumbering)</td></tr>
+<tr id="lumbering_1_4"><td>Path 1, node 4</td><td>Small</td><td class="num">2</td><td>2</td><td>+5% less tempering cost (coins and resin)</td></tr>
+<tr id="lumbering_2_1"><td>Path 2, node 1</td><td>Small</td><td class="num">2</td><td>–</td><td>+20% chance a missed skill check keeps the streak (Lumbering)</td></tr>
+<tr id="lumbering_2_2"><td>Path 2, node 2</td><td>Small</td><td class="num">2</td><td>–</td><td>+1% chance of one extra (Lumbering)</td></tr>
+<tr id="lumbering_2_3"><td>Path 2, node 3</td><td>Big</td><td class="num">3</td><td>1</td><td>+1.5% chance of one extra (Lumbering)</td></tr>
+<tr id="lumbering_2_4"><td>Path 2, node 4</td><td>Big</td><td class="num">3</td><td>2</td><td>+10% less tempering cost (coins and resin)</td></tr>
+<tr id="lumbering_1_c"><td>Creed of Plenty</td><td>Creed</td><td class="num">3</td><td>3</td><td>+7% chance of one extra (Lumbering), -5% speed (Lumbering)</td></tr>
+<tr id="lumbering_2_c"><td>Creed of the Forgeheart</td><td>Creed</td><td class="num">3</td><td>3</td><td>+15% less tempering cost (coins and resin), +15% higher limit on the tempering saving, -1% chance of one extra (Lumbering)</td></tr>
+<tr id="lumbering_star"><td>Ring</td><td>Prestige node</td><td class="num">4</td><td>4</td><td>+2% chance of one extra (Lumbering)</td></tr></tbody></table></div><h3 id="branch-fletching"><a href="./skills.html#fletching">🪶 Fletching</a></h3><div class="wiki-scroll"><table class="wiki-table"><thead><tr><th>Node</th><th>Kind</th><th class="num">Cost</th><th>Prestige</th><th>Effect</th></tr></thead>
+<tbody><tr id="fletching_gate"><td>Gate</td><td>Gate</td><td class="num">1</td><td>–</td><td>+0.3% chance of one extra (Fletching)</td></tr>
+<tr id="fletching_1_1"><td>Path 1, node 1</td><td>Small</td><td class="num">2</td><td>–</td><td>+0.7% chance to keep the materials (Fletching)</td></tr>
+<tr id="fletching_1_2"><td>Path 1, node 2</td><td>Small</td><td class="num">2</td><td>–</td><td>+15% more time on skill checks (Fletching)</td></tr>
+<tr id="fletching_1_3"><td>Path 1, node 3</td><td>Big</td><td class="num">3</td><td>1</td><td>+1.1% chance to keep the materials (Fletching)</td></tr>
+<tr id="fletching_1_4"><td>Path 1, node 4</td><td>Small</td><td class="num">2</td><td>2</td><td>+0.6% chance of one extra (Fletching)</td></tr>
+<tr id="fletching_2_1"><td>Path 2, node 1</td><td>Small</td><td class="num">2</td><td>–</td><td>+1.2% chance of one extra (Fletching)</td></tr>
+<tr id="fletching_2_2"><td>Path 2, node 2</td><td>Small</td><td class="num">2</td><td>–</td><td>+0.7% chance to keep the materials (Fletching)</td></tr>
+<tr id="fletching_2_3"><td>Path 2, node 3</td><td>Big</td><td class="num">3</td><td>1</td><td>+1.1% chance to keep the materials (Fletching)</td></tr>
+<tr id="fletching_2_4"><td>Path 2, node 4</td><td>Big</td><td class="num">3</td><td>2</td><td>+0.75% chance to keep the materials (Fletching)</td></tr>
+<tr id="fletching_1_c"><td>Creed of Thrift</td><td>Creed</td><td class="num">3</td><td>3</td><td>+8% chance to keep the materials (Fletching), -5% speed (Fletching)</td></tr>
+<tr id="fletching_2_c"><td>Creed of Plenty</td><td>Creed</td><td class="num">3</td><td>3</td><td>+7% chance of one extra (Fletching), -5% speed (Fletching)</td></tr>
+<tr id="fletching_star"><td>Ring</td><td>Prestige node</td><td class="num">4</td><td>4</td><td>+1.5% chance to keep the materials (Fletching)</td></tr></tbody></table></div><h3 id="links">Link nodes</h3><p>Paid from either skill, and open once either has prestige 1.</p><div class="wiki-scroll"><table class="wiki-table"><thead><tr><th>Between</th><th class="num">Cost</th><th>Effect</th></tr></thead>
+<tbody><tr id="link_runecrafting_excavation"><td><a href="./skills.html#runecrafting">💫 Runecrafting</a> and <a href="./skills.html#excavation">⛏️ Mining</a></td><td class="num">2</td><td>+0.5% chance of one extra (Runecrafting), +0.5% chance of one extra (Mining)</td></tr>
+<tr id="link_excavation_forging"><td><a href="./skills.html#excavation">⛏️ Mining</a> and <a href="./skills.html#forging">🔨 Forging</a></td><td class="num">2</td><td>+2% chance to smelt mined ore into a bar</td></tr>
+<tr id="link_forging_artifice"><td><a href="./skills.html#forging">🔨 Forging</a> and <a href="./skills.html#artifice">💎 Artifice</a></td><td class="num">2</td><td>+0.5% chance to keep the materials (Forging), +0.5% chance to keep the materials (Artifice)</td></tr>
+<tr id="link_artifice_hunter"><td><a href="./skills.html#artifice">💎 Artifice</a> and <a href="./skills.html#hunter">🪤 Hunter</a></td><td class="num">2</td><td>+0.5% chance to keep the materials (Artifice), +5% chance to keep the bait</td></tr>
+<tr id="link_hunter_angling"><td><a href="./skills.html#hunter">🪤 Hunter</a> and <a href="./skills.html#angling">🎣 Fishing</a></td><td class="num">2</td><td>+5% chance to keep the bait, +0.5% chance of one extra (Fishing)</td></tr>
+<tr id="link_angling_cuisine"><td><a href="./skills.html#angling">🎣 Fishing</a> and <a href="./skills.html#cuisine">🍖 Cooking</a></td><td class="num">2</td><td>+3% food healing</td></tr>
+<tr id="link_cuisine_alchemy"><td><a href="./skills.html#cuisine">🍖 Cooking</a> and <a href="./skills.html#alchemy">⚗️ Alchemy</a></td><td class="num">2</td><td>+2% food healing, +3% potion and blessing time</td></tr>
+<tr id="link_alchemy_herbalism"><td><a href="./skills.html#alchemy">⚗️ Alchemy</a> and <a href="./skills.html#herbalism">🌿 Herbalism</a></td><td class="num">2</td><td>+0.5% chance to keep the materials (Alchemy), +0.5% chance of one extra (Herbalism)</td></tr>
+<tr id="link_herbalism_lumbering"><td><a href="./skills.html#herbalism">🌿 Herbalism</a> and <a href="./skills.html#lumbering">🪓 Lumbering</a></td><td class="num">2</td><td>+0.5% chance of one extra (Herbalism), +0.5% chance of one extra (Lumbering)</td></tr>
+<tr id="link_lumbering_fletching"><td><a href="./skills.html#lumbering">🪓 Lumbering</a> and <a href="./skills.html#fletching">🪶 Fletching</a></td><td class="num">2</td><td>+0.5% chance of one extra (Lumbering), +0.5% chance to keep the materials (Fletching)</td></tr>
+<tr id="link_fletching_runecrafting"><td><a href="./skills.html#fletching">🪶 Fletching</a> and <a href="./skills.html#runecrafting">💫 Runecrafting</a></td><td class="num">2</td><td>+0.5% chance to keep the materials (Fletching), +0.5% chance to keep the materials (Runecrafting)</td></tr></tbody></table></div><h2 id="creeds">Creeds</h2><p>One Creed per path. Skilling Creeds apply to the branch's own skill.</p><div class="wiki-scroll"><table class="wiki-table"><thead><tr><th>Creed</th><th>Effect</th><th>Found in</th></tr></thead>
+<tbody><tr id="creed-berserker"><td>Creed of the Berserker</td><td>+4% melee damage, -15% food healing</td><td>Melee</td></tr>
+<tr id="creed-executioner"><td>Creed of the Executioner</td><td>+2% melee damage, +15% Slayer points, -5% max health</td><td>Melee</td></tr>
+<tr id="creed-bulwark"><td>Creed of the Bulwark</td><td>+8% less damage taken, -3% melee damage</td><td>Melee</td></tr>
+<tr id="creed-deadeye"><td>Creed of the Deadeye</td><td>+4% ranged damage, -5% chance to keep an arrow</td><td>Ranged</td></tr>
+<tr id="creed-quiver"><td>Creed of the Full Quiver</td><td>+20% chance to keep an arrow, -2% ranged damage</td><td>Ranged</td></tr>
+<tr id="creed-stalker"><td>Creed of the Stalker</td><td>+2% ranged damage, +15% Slayer points, -4% less damage taken</td><td>Ranged</td></tr>
+<tr id="creed-ember"><td>Creed of the Ember</td><td>+4% magic damage, -5% chance to keep a spell&#39;s runes</td><td>Magic</td></tr>
+<tr id="creed-wellspring"><td>Creed of the Wellspring</td><td>+20% chance to keep a spell&#39;s runes, -2% magic damage</td><td>Magic</td></tr>
+<tr id="creed-scholar"><td>Creed of the Scholar</td><td>+20% potion and blessing time, -4% max health</td><td>Magic</td></tr>
+<tr id="creed-glutton"><td>Creed of the Glutton</td><td>+20% food healing, -5% max health</td><td>Core</td></tr>
+<tr id="creed-fortress"><td>Creed of the Fortress</td><td>+8% less damage taken, -10% food healing</td><td>Core</td></tr>
+<tr id="creed-vigil"><td>Creed of the Vigil</td><td>+8% max health, -15% potion and blessing time</td><td>Core</td></tr>
+<tr id="creed-plenty"><td>Creed of Plenty</td><td>+7% chance of one extra (skill), -5% speed (skill)</td><td><a href="./skills.html#runecrafting">💫 Runecrafting</a>, <a href="./skills.html#excavation">⛏️ Mining</a>, <a href="./skills.html#artifice">💎 Artifice</a>, <a href="./skills.html#hunter">🪤 Hunter</a>, <a href="./skills.html#angling">🎣 Fishing</a>, <a href="./skills.html#herbalism">🌿 Herbalism</a>, <a href="./skills.html#lumbering">🪓 Lumbering</a>, <a href="./skills.html#fletching">🪶 Fletching</a></td></tr>
+<tr id="creed-thrift"><td>Creed of Thrift</td><td>+8% chance to keep the materials (skill), -5% speed (skill)</td><td><a href="./skills.html#runecrafting">💫 Runecrafting</a>, <a href="./skills.html#forging">🔨 Forging</a>, <a href="./skills.html#artifice">💎 Artifice</a>, <a href="./skills.html#cuisine">🍖 Cooking</a>, <a href="./skills.html#alchemy">⚗️ Alchemy</a>, <a href="./skills.html#fletching">🪶 Fletching</a></td></tr>
+<tr id="creed-forgeheart"><td>Creed of the Forgeheart</td><td>+15% less tempering cost (coins and resin), +15% higher limit on the tempering saving, -1% chance of one extra (skill)</td><td><a href="./skills.html#forging">🔨 Forging</a>, <a href="./skills.html#lumbering">🪓 Lumbering</a></td></tr>
+<tr id="creed-prospector"><td>Creed of the Prospector</td><td>+4% chance to smelt mined ore into a bar, -1% chance of one extra (skill)</td><td><a href="./skills.html#excavation">⛏️ Mining</a></td></tr>
+<tr id="creed-patience"><td>Creed of Patience</td><td>+15% potion and blessing time, -4% speed (skill)</td><td><a href="./skills.html#alchemy">⚗️ Alchemy</a></td></tr>
+<tr id="creed-feast"><td>Creed of the Feast</td><td>+8% food healing, -4% speed (skill)</td><td><a href="./skills.html#cuisine">🍖 Cooking</a></td></tr>
+<tr id="creed-snare"><td>Creed of the Snare</td><td>+20% chance to keep the bait, -4% speed (skill)</td><td><a href="./skills.html#hunter">🪤 Hunter</a></td></tr>
+<tr id="creed-steady"><td>Creed of the Steady Hand</td><td>+30% chance a missed skill check keeps the streak (skill), -1% chance of one extra (skill)</td><td><a href="./skills.html#angling">🎣 Fishing</a>, <a href="./skills.html#herbalism">🌿 Herbalism</a></td></tr></tbody></table></div><p class="wiki-muted">Limits: less damage taken at most 50%; potion and blessing time at most 50%; less tempering cost (coins and resin) at most 25%; more time on skill checks at most 50%; chance a missed skill check keeps the streak at most 50%; longer before a strange bundle goes at most 100%.</p>
+<footer class="wiki-footer"><a class="wiki-footer-btn" href="https://idlebound.io/">IdleBound home</a><a class="wiki-footer-btn" href="https://play.idlebound.io">Play in your browser</a><a class="wiki-footer-btn" href="./privacy.html">Privacy</a><a class="wiki-footer-btn" href="./terms.html">Terms</a></footer>
+  </main>
+</div>
+<script>window.WIKI_ROOT = "."; window.WIKI_SERVER = "https://idlebound.reallynxlive.workers.dev";</script>
+<script src="./wiki.js"></script>
+</body>
+</html>

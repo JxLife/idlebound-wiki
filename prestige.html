@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prestige — IdleBound Wiki</title>
+<meta name="description" content="IdleBound prestige: take a skill at 99 back to level 1 for talent points, XP, extra items, titles and a Grandmaster perk.">
+<link rel="icon" href="./favicon.png">
+<link rel="canonical" href="https://wiki.idlebound.io/prestige.html">
+<link rel="stylesheet" href="./style.css">
+<script>(() => { let t = null; try { t = localStorage.getItem('idlebound_wiki_theme'); } catch {} if (t !== 'refined') document.documentElement.classList.add('theme-modern'); })();</script>
+</head>
+<body>
+<div class="wiki-theme" role="group" aria-label="Theme"><button type="button" data-theme="modern">Modern</button><button type="button" data-theme="refined">Refined</button></div>
+<div class="wiki-shell">
+  <aside class="wiki-nav">
+    <a class="wiki-logo" href="./index.html"><img src="./logo.png" alt="IdleBound"><span>Wiki</span></a>
+    <div class="wiki-search">
+      <input id="wiki-search-input" type="text" placeholder="Search the wiki…" autocomplete="off">
+      <div id="wiki-search-results" class="wiki-search-results"></div>
+    </div>
+    <a class="wiki-play" href="https://play.idlebound.io"><svg class="btn-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="4" width="13" height="9.5" rx="1.2"/><path d="M0.5 17h12"/><rect x="16" y="8" width="7" height="13" rx="1.5"/><path d="M18.8 18.3h1.4"/></svg>Play in your browser</a>
+    <nav>
+      <a class="wiki-nav-link" href="./skills.html">Skills</a>
+      <a class="wiki-nav-link" href="./talents.html">Talents</a>
+      <a class="wiki-nav-link active" href="./prestige.html">Prestige</a>
+      <a class="wiki-nav-link" href="./items/index.html">Items</a>
+      <a class="wiki-nav-link" href="./monsters/index.html">Monsters</a>
+      <a class="wiki-nav-link" href="./recipes.html">Recipes</a>
+      <a class="wiki-nav-link" href="./quests/index.html">Quests</a>
+      <a class="wiki-nav-link" href="./zones.html">Zones</a>
+      <a class="wiki-nav-link" href="./events.html">Random events</a>
+      <a class="wiki-nav-link" href="./pets.html">Pets</a>
+      <a class="wiki-nav-link" href="./expeditions.html">Raids</a>
+      <a class="wiki-nav-link" href="./dungeons.html">Dungeons</a>
+      <a class="wiki-nav-link" href="./clans.html">Clans</a>
+      <a class="wiki-nav-link" href="./town-project.html">Town Project</a>
+      <a class="wiki-nav-link" href="./magic.html">Magic</a>
+      <a class="wiki-nav-link" href="./devotion.html">Prayer</a>
+      <a class="wiki-nav-link" href="./slayer.html">Slayer</a>
+      <a class="wiki-nav-link" href="./diaries.html">Diaries</a>
+      <a class="wiki-nav-link" href="./achievements.html">Achievements</a>
+      <a class="wiki-nav-link" href="./xp.html">XP table</a>
+      <a class="wiki-nav-link" href="./prices.html" data-market-nav hidden>Grand Market</a>
+    </nav>
+    <div class="wiki-nav-footer">Version: v0.8.0.13</div>
+  </aside>
+  <main class="wiki-main">
+<h1>Prestige</h1>
+<p>A gathering or production skill at level 99 can go back to level 1, up to 5 times. Its XP is kept as banked XP, so hiscores and totals still count it.</p>
+<h2>Which skills</h2><p><a href="./skills.html#runecrafting">💫 Runecrafting</a>, <a href="./skills.html#excavation">⛏️ Mining</a>, <a href="./skills.html#forging">🔨 Forging</a>, <a href="./skills.html#artifice">💎 Artifice</a>, <a href="./skills.html#hunter">🪤 Hunter</a>, <a href="./skills.html#angling">🎣 Fishing</a>, <a href="./skills.html#cuisine">🍖 Cooking</a>, <a href="./skills.html#alchemy">⚗️ Alchemy</a>, <a href="./skills.html#herbalism">🌿 Herbalism</a>, <a href="./skills.html#lumbering">🪓 Lumbering</a>, <a href="./skills.html#fletching">🪶 Fletching</a>.</p>
+<h2>What each prestige gives</h2>
+<ul class="wiki-list"><li>+2 <a href="./talents.html#skilling">talent points</a> in the skill's branch.</li><li>+5% XP in the skill.</li><li>+1% chance of one extra item in the skill.</li><li>A star on the skill, and a game chat announcement.</li><li>Talent nodes that need prestige open (see <a href="./talents.html#skilling">Talents</a>).</li></ul>
+<div class="wiki-scroll"><table class="wiki-table"><thead><tr><th>Prestige</th><th class="num">Talent points</th><th>XP</th><th>Extra item chance</th><th>Title</th></tr></thead>
+<tbody><tr><td>1</td><td class="num">+2</td><td>+5%</td><td>+1%</td><td>Reborn</td></tr>
+<tr><td>2</td><td class="num">+4</td><td>+10%</td><td>+2%</td><td>–</td></tr>
+<tr><td>3</td><td class="num">+6</td><td>+15%</td><td>+3%</td><td>Ascendant</td></tr>
+<tr><td>4</td><td class="num">+8</td><td>+20%</td><td>+4%</td><td>–</td></tr>
+<tr><td>5</td><td class="num">+10</td><td>+25%</td><td>+5%</td><td>Grandmaster <em>skill name</em></td></tr></tbody></table></div>
+<h2>What happens</h2>
+<ul class="wiki-list"><li>The level drops to 1. Nodes, recipes, gear and talent nodes follow the new level, and the branch's talent nodes come back as it levels again.</li><li>The skill cape stays: a prestiged skill counts as 99 for capes.</li><li>Stop training the skill before you prestige.</li><li>Your player card's frame takes the colour of your best prestige, and the Prestige hiscores rank everyone by it.</li></ul><h2>Prestige nodes</h2><p>These gathering spots need prestige 1 in their skill:</p><div class="wiki-scroll"><table class="wiki-table"><thead><tr><th>Node</th><th>Needs</th><th>Zone</th></tr></thead>
+<tbody><tr><td>🎣 Fish Salt Eels</td><td><a href="./skills.html#angling">🎣 Fishing</a> 40, prestige 1</td><td><a href="./zones.html#saltcrack_flats">🦴 Saltcrack Flats</a></td></tr>
+<tr><td>🎣 Fish Oasis Carp</td><td><a href="./skills.html#angling">🎣 Fishing</a> 50, prestige 1</td><td><a href="./zones.html#dead_oasis">🌴 The Dead Oasis</a></td></tr>
+<tr><td>🎣 Fish Lava Eels</td><td><a href="./skills.html#angling">🎣 Fishing</a> 55, prestige 1</td><td><a href="./zones.html#magmafall_canyon">🌋 Magmafall Canyon</a></td></tr>
+<tr><td>🌸 Forage Saltbloom</td><td><a href="./skills.html#herbalism">🌿 Herbalism</a> 40, prestige 1</td><td><a href="./zones.html#saltcrack_flats">🦴 Saltcrack Flats</a></td></tr>
+<tr><td>🌿 Forage Sunthistle</td><td><a href="./skills.html#herbalism">🌿 Herbalism</a> 45, prestige 1</td><td><a href="./zones.html#dead_oasis">🌴 The Dead Oasis</a></td></tr>
+<tr><td>🌴 Pick Desert Dates</td><td><a href="./skills.html#herbalism">🌿 Herbalism</a> 50, prestige 1</td><td><a href="./zones.html#dead_oasis">🌴 The Dead Oasis</a></td></tr>
+<tr><td>🌶️ Forage Emberroot</td><td><a href="./skills.html#herbalism">🌿 Herbalism</a> 52, prestige 1</td><td><a href="./zones.html#cinderreach">🏜️ Cinderreach</a></td></tr>
+<tr><td>🪷 Pick Sun Lotus</td><td><a href="./skills.html#herbalism">🌿 Herbalism</a> 60, prestige 1</td><td><a href="./zones.html#sun_pyramid">🔺 The Sun Pyramid</a></td></tr>
+<tr><td>🪤 Trap Sandscale Lizard</td><td><a href="./skills.html#hunter">🪤 Hunter</a> 52, prestige 1</td><td><a href="./zones.html#saltcrack_flats">🦴 Saltcrack Flats</a></td></tr>
+<tr><td>🪓 Chop Scorchtree</td><td><a href="./skills.html#lumbering">🪓 Lumbering</a> 45, prestige 1</td><td><a href="./zones.html#cinderreach">🏜️ Cinderreach</a></td></tr>
+<tr><td>🪓 Chop Palm Tree</td><td><a href="./skills.html#lumbering">🪓 Lumbering</a> 55, prestige 1</td><td><a href="./zones.html#dead_oasis">🌴 The Dead Oasis</a></td></tr>
+<tr><td>🪓 Chop Charwood</td><td><a href="./skills.html#lumbering">🪓 Lumbering</a> 65, prestige 1</td><td><a href="./zones.html#magmafall_canyon">🌋 Magmafall Canyon</a></td></tr>
+<tr><td>⛏️ Mine Volcanic Rock</td><td><a href="./skills.html#excavation">⛏️ Mining</a> 45, prestige 1</td><td><a href="./zones.html#smouldering_peaks">⛰️ The Smouldering Peaks</a></td></tr>
+<tr><td>⛏️ Mine Rock Salt</td><td><a href="./skills.html#excavation">⛏️ Mining</a> 50, prestige 1</td><td><a href="./zones.html#saltcrack_flats">🦴 Saltcrack Flats</a></td></tr>
+<tr><td>⛏️ Mine Sulphur</td><td><a href="./skills.html#excavation">⛏️ Mining</a> 52, prestige 1</td><td><a href="./zones.html#smouldering_peaks">⛰️ The Smouldering Peaks</a></td></tr>
+<tr><td>⛏️ Mine Obsidian</td><td><a href="./skills.html#excavation">⛏️ Mining</a> 55, prestige 1</td><td><a href="./zones.html#magmafall_canyon">🌋 Magmafall Canyon</a></td></tr>
+<tr><td>⛏️ Mine Tomb Gold</td><td><a href="./skills.html#excavation">⛏️ Mining</a> 60, prestige 1</td><td><a href="./zones.html#sun_pyramid">🔺 The Sun Pyramid</a></td></tr></tbody></table></div><h2 id="grandmaster">Grandmaster perks</h2><p>At prestige 5 a skill picks one of two perks, kept for good. The first pick is free; switching costs 🪙 2,000,000.</p><div class="wiki-scroll"><table class="wiki-table"><thead><tr><th>Skill</th><th>Perk</th><th>What it does</th></tr></thead>
+<tbody><tr id="rune_bounty"><td><a href="./skills.html#runecrafting">💫 Runecrafting</a></td><td>Rune Bounty</td><td>4% chance of extra runes.</td></tr>
+<tr id="rune_keeper"><td><a href="./skills.html#runecrafting">💫 Runecrafting</a></td><td>Rune Keeper</td><td>8% chance a spell keeps its runes.</td></tr>
+<tr id="prospector"><td><a href="./skills.html#excavation">⛏️ Mining</a></td><td>Prospector</td><td>Mining sometimes finds an uncut gem as well: Sapphire, Emerald, Ruby or Diamond by the rock. Worth about 4% more ore.</td></tr>
+<tr id="smelter"><td><a href="./skills.html#excavation">⛏️ Mining</a></td><td>Smelter</td><td>15% of the ore you mine turns straight into its bar (using its coal from your inventory).</td></tr>
+<tr id="master_smith"><td><a href="./skills.html#forging">🔨 Forging</a></td><td>Master Smith</td><td>4% chance a craft uses no materials.</td></tr>
+<tr id="temperer"><td><a href="./skills.html#forging">🔨 Forging</a></td><td>Temperer</td><td>10% more tempering saving, and a 10% higher limit on it.</td></tr>
+<tr id="thrifty_hands"><td><a href="./skills.html#artifice">💎 Artifice</a></td><td>Thrifty Hands</td><td>4% chance a craft uses no materials.</td></tr>
+<tr id="jeweller"><td><a href="./skills.html#artifice">💎 Artifice</a></td><td>Jeweller</td><td>Socketing a gem costs half as many coins.</td></tr>
+<tr id="keen_snare"><td><a href="./skills.html#hunter">🪤 Hunter</a></td><td>Keen Snare</td><td>4% chance of an extra catch.</td></tr>
+<tr id="bait_keeper"><td><a href="./skills.html#hunter">🪤 Hunter</a></td><td>Bait Keeper</td><td>Half your catches use no bait.</td></tr>
+<tr id="deep_nets"><td><a href="./skills.html#angling">🎣 Fishing</a></td><td>Deep Nets</td><td>4% chance of an extra fish.</td></tr>
+<tr id="shore_cook"><td><a href="./skills.html#angling">🎣 Fishing</a></td><td>Shore Cook</td><td>10% of the fish you catch come already cooked (no Cooking XP).</td></tr>
+<tr id="frugal_cook"><td><a href="./skills.html#cuisine">🍖 Cooking</a></td><td>Frugal Cook</td><td>4% chance a craft uses no materials.</td></tr>
+<tr id="chefs_touch"><td><a href="./skills.html#cuisine">🍖 Cooking</a></td><td>Chef&#39;s Touch</td><td>Food heals 5% more.</td></tr>
+<tr id="careful_brewer"><td><a href="./skills.html#alchemy">⚗️ Alchemy</a></td><td>Careful Brewer</td><td>4% chance a brew uses no materials.</td></tr>
+<tr id="lasting_brews"><td><a href="./skills.html#alchemy">⚗️ Alchemy</a></td><td>Lasting Brews</td><td>Potions and blessings last 10% longer.</td></tr>
+<tr id="green_thumb"><td><a href="./skills.html#herbalism">🌿 Herbalism</a></td><td>Green Thumb</td><td>4% chance of an extra herb or flax.</td></tr>
+<tr id="wild_patch"><td><a href="./skills.html#herbalism">🌿 Herbalism</a></td><td>Wild Patch</td><td>Foraging herbs sometimes finds the next herb up as well. Worth about 5% more herbs.</td></tr>
+<tr id="heartwood"><td><a href="./skills.html#lumbering">🪓 Lumbering</a></td><td>Heartwood</td><td>4% chance of an extra log.</td></tr>
+<tr id="resin_tapper"><td><a href="./skills.html#lumbering">🪓 Lumbering</a></td><td>Resin Tapper</td><td>Chopping sometimes gives Amber Resin as well. Worth about 5% more logs.</td></tr>
+<tr id="bulk_fletching"><td><a href="./skills.html#fletching">🪶 Fletching</a></td><td>Bulk Fletching</td><td>4% chance a craft uses no materials.</td></tr>
+<tr id="fletchers_eye"><td><a href="./skills.html#fletching">🪶 Fletching</a></td><td>Fletcher&#39;s Eye</td><td>8% chance to keep an arrow you shoot.</td></tr></tbody></table></div>
+<footer class="wiki-footer"><a class="wiki-footer-btn" href="https://idlebound.io/">IdleBound home</a><a class="wiki-footer-btn" href="https://play.idlebound.io">Play in your browser</a><a class="wiki-footer-btn" href="./privacy.html">Privacy</a><a class="wiki-footer-btn" href="./terms.html">Terms</a></footer>
+  </main>
+</div>
+<script>window.WIKI_ROOT = "."; window.WIKI_SERVER = "https://idlebound.reallynxlive.workers.dev";</script>
+<script src="./wiki.js"></script>
+</body>
+</html>
