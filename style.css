@@ -15,6 +15,8 @@
   --accent:  #D4AF55;
   --link:    #F0D07A;
   --danger:  #D25A50;
+  --up:      #8FC98A;
+  --down:    #D25A50;
   --display: 'Spectral SC', Georgia, serif;
 }
 
@@ -30,6 +32,8 @@
   --text3:   #8F9BA8;
   --accent:  #F08A4B;
   --link:    #FFA86F;
+  --up:      #4FC08D;
+  --down:    #EF6461;
 }
 
 .wiki-theme { position: absolute; top: 14px; right: 16px; z-index: 30; display: inline-flex; gap: 2px; padding: 3px; border-radius: 10px; background: var(--bg3); border: 1px solid var(--border); }
@@ -188,24 +192,56 @@ a.wiki-stat-card:hover { border-color: var(--accent); text-decoration: none; }
 .ge-sort[data-dir=up]::after { content: ' ▲'; color: var(--accent); }
 .ge-sort[data-dir=down]::after { content: ' ▼'; color: var(--accent); }
 .ge-table tbody tr { cursor: pointer; }
-.ge-table td.ge-up { color: #8FC98A; }
-.ge-table td.ge-down { color: var(--danger); }
+.ge-table td.ge-up { color: var(--up); }
+.ge-table td.ge-down { color: var(--down); }
 .ge-spark { display: block; }
-.ge-spark polyline, .ge-chart polyline { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-.ge-spark polyline { stroke-width: 1.5; }
-.ge-chart circle { fill: var(--accent); stroke: var(--bg3); stroke-width: 2; }
+.ge-spark polyline { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
 .ge-detail { position: relative; background: var(--bg3); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin: 12px 0; }
-.ge-detail-head { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
-.ge-detail-head span { color: var(--text2); }
+.ge-detail-head { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
 .ge-detail-head .ge-close { margin-left: auto; font: inherit; font-size: 20px; line-height: 1; color: var(--text3); background: none; border: none; cursor: pointer; }
-.ge-chart-label { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--text3); margin-top: 6px; }
-.ge-chart, .ge-vol { width: 100%; height: auto; display: block; }
-.ge-chart text, .ge-vol text { fill: var(--text3); font-size: 11px; }
-.ge-grid { stroke: var(--border2); stroke-width: 1; stroke-dasharray: 3 4; }
-.ge-vol rect { fill: var(--text3); opacity: .6; }
-.ge-hit { fill: transparent; }
-.ge-hit:hover { fill: color-mix(in srgb, var(--accent) 14%, transparent); }
-.ge-tip { position: absolute; top: 12px; right: 52px; background: var(--bg4); border: 1px solid var(--border2); border-radius: 8px; padding: 5px 10px; font-size: 13px; color: var(--text); pointer-events: none; }
+
+/* The live price chart, on item pages and the prices page: green when up over the range, red when down. */
+.ge-item .ge-stock { background: var(--bg3); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px 10px; margin: 12px 0 24px; }
+.ge-stock-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px 16px; }
+.ge-stock-now { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; min-height: 30px; }
+.ge-stock-now b { font-size: 26px; font-weight: 750; letter-spacing: -.01em; color: var(--text); font-variant-numeric: tabular-nums; }
+.ge-coins { color: var(--text3); font-size: 14px; margin-left: -4px; }
+.ge-chg { font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; }
+.ge-chg.up { color: var(--up); }
+.ge-chg.down { color: var(--down); }
+.ge-chg.flat { color: var(--text3); font-weight: 600; font-size: 14px; }
+.ge-range-name { color: var(--text3); font-size: 13px; }
+.ge-ranges { display: inline-flex; gap: 2px; padding: 3px; border-radius: 10px; background: var(--bg2); border: 1px solid var(--border); }
+.ge-ranges button { font: inherit; font-size: 13px; font-weight: 650; padding: 5px 11px; border: none; border-radius: 7px; background: none; color: var(--text3); cursor: pointer; font-variant-numeric: tabular-nums; }
+.ge-ranges button:hover { color: var(--text); }
+.ge-ranges button[aria-pressed=true] { background: var(--bg4); color: var(--text); box-shadow: inset 0 -2px 0 var(--accent); }
+.ge-stock-live { display: flex; align-items: center; gap: 7px; margin: 6px 0 4px; font-size: 12px; color: var(--text3); }
+.ge-live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--up); box-shadow: 0 0 0 0 color-mix(in srgb, var(--up) 60%, transparent); animation: ge-pulse 2s ease-out infinite; }
+.ge-stock-live.off .ge-live-dot { background: var(--text3); animation: none; }
+@keyframes ge-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--up) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 7px transparent; } }
+@media (prefers-reduced-motion: reduce) { .ge-live-dot { animation: none; } }
+.ge-stock-plot { --ge-line: var(--accent); position: relative; outline: none; border-radius: 8px; }
+.ge-stock-plot:focus-visible { box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 60%, transparent); }
+.ge-stock-plot.up { --ge-line: var(--up); }
+.ge-stock-plot.down { --ge-line: var(--down); }
+.ge-stock-plot svg { display: block; max-width: 100%; overflow: visible; user-select: none; -webkit-user-select: none; }
+.ge-stock .ge-grid { stroke: var(--border2); stroke-width: 1; stroke-dasharray: 2 4; }
+.ge-stock .ge-base, .ge-stock .ge-tick { stroke: var(--border2); stroke-width: 1; }
+.ge-stock .ge-axis { fill: var(--text3); font-size: 11px; font-variant-numeric: tabular-nums; }
+.ge-stock .ge-axis-name { font-size: 10px; text-transform: uppercase; letter-spacing: .06em; }
+.ge-stock .ge-line { fill: none; stroke: var(--ge-line); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.ge-stock .ge-stop-top { stop-color: var(--ge-line); stop-opacity: .28; }
+.ge-stock .ge-stop-end { stop-color: var(--ge-line); stop-opacity: 0; }
+.ge-stock .ge-last { fill: var(--ge-line); stroke: var(--bg3); stroke-width: 2; }
+.ge-stock .ge-bar { fill: var(--text3); opacity: .45; }
+.ge-stock .ge-bar.on { fill: var(--ge-line); opacity: .9; }
+.ge-stock .ge-cross line { stroke: var(--text2); stroke-width: 1; stroke-dasharray: 3 3; }
+.ge-stock .ge-cross circle { fill: var(--ge-line); stroke: var(--bg3); stroke-width: 2; }
+.ge-stock .ge-touch { fill: transparent; cursor: crosshair; touch-action: pan-y; }
+.ge-stock-tip { position: absolute; z-index: 2; min-width: 120px; background: var(--bg4); border: 1px solid var(--border2); border-radius: 8px; padding: 6px 10px; font-size: 13px; line-height: 1.45; color: var(--text2); pointer-events: none; box-shadow: 0 6px 18px rgba(0,0,0,.35); white-space: nowrap; }
+.ge-stock-tip b { color: var(--text); font-variant-numeric: tabular-nums; }
+.ge-tip-when { color: var(--text3); font-size: 12px; }
+.ge-stock-empty { margin: 18px 0 14px; padding: 26px 12px; text-align: center; color: var(--text3); background: var(--bg2); border-radius: 10px; font-size: 14px; }
 .ge-table td:first-child { white-space: nowrap; }
 .ge-table td[data-k=spark] { padding-right: 18px; }
 
