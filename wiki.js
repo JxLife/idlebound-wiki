@@ -65,15 +65,20 @@
   const short = n => n >= 1e6 ? `${+(n / 1e6).toFixed(n >= 1e7 ? 1 : 2)}M` : n >= 1e4 ? `${+(n / 1e3).toFixed(n >= 1e5 ? 0 : 1)}k` : num(Math.round(n));
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const get = q => fetch(`${server}/market/public${q || ''}`).then(r => r.ok ? r.json() : Promise.reject(r.status));
+  // A price under 100 keeps up to two decimals, as the server sends it; the rest are whole coins, written by `big`.
+  const coins = (n, big = v => num(Math.round(v))) => n < 100 && !Number.isInteger(n) ? String(+n.toFixed(2)) : big(n);
   const ago = t => { const m = Math.max(0, (Date.now() - t) / 6e4); return m < 60 ? `${Math.round(m)}m ago` : m < 2880 ? `${Math.round(m / 60)}h ago` : `${Math.round(m / 1440)}d ago`; };
   const showNav = open => {
     document.querySelectorAll('[data-market-nav]').forEach(a => { if (!a.classList.contains('active')) a.hidden = !open; });
     try { localStorage.setItem(KEY, JSON.stringify({ open, at: Date.now() })); } catch {}
   };
-  // The price a week ago: the day's average from 7 or more days back, for the change column.
+  // The change column: the latest day's average, from the past week, against the one 7 or more days before it. Never the
+  // market price against an average: it moves only part of the way with each trade, so it can point the wrong way.
   const change = e => {
-    const old = e.history.filter(([d]) => d <= Math.floor(Date.now() / DAY) - 7).pop();
-    return old && e.price ? (e.price - old[1]) / old[1] : null;
+    const last = e.history[e.history.length - 1];
+    if (!last || last[0] <= Math.floor(Date.now() / DAY) - 7) return null;
+    const old = e.history.filter(([d]) => d <= last[0] - 7).pop();
+    return old ? (last[1] - old[1]) / old[1] : null;
   };
 
   // A little line of the last 30 days' average price.
@@ -98,22 +103,29 @@
   const hourText = t => new Date(t).toLocaleTimeString('en-US', { hour: 'numeric' });
   // Round steps (1, 2, 5 × 10ⁿ) for the price axis.
   const ticks = (lo, hi, n) => {
-    const raw = (hi - lo) / n, mag = 10 ** Math.floor(Math.log10(raw || 1)), step = Math.max(1, [1, 2, 5, 10].map(s => s * mag).find(s => s >= raw) || mag * 10);
-    const out = [];
-    for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) out.push(v);
+    const raw = (hi - lo) / n, mag = 10 ** Math.floor(Math.log10(raw || 1)), steps = [10, 5, 2, 1, 0.5, 0.2, 0.1].map(s => s * mag);
+    const least = hi < 100 ? 0.01 : 1;
+    let out = [];
+    // The next smaller step when a step leaves a single mark, which gives no scale to read.
+    for (let i = Math.max(0, steps.findLastIndex(s => s >= raw)); out.length < 2 && i < steps.length; i++) {
+      const step = Math.max(least, steps[i]);
+      out = [];
+      for (let k = Math.ceil(lo / step); k * step <= hi; k++) out.push(+(k * step).toFixed(2));
+      if (step === least) break;
+    }
     return out;
   };
-  // What the chart shows for one answer from the server, a range and a width: the header (price and change), whether the
-  // price is up or down, and the plot (or a message when the market is closed or nothing traded in the range).
+  // What the chart shows for one answer from the server, a range and a width: the header (price and change, from the
+  // line's first point to its last), whether it's up or down, and the plot (or a message when the market is closed or nothing traded in the range).
   function chartView(data, id, range, W, gid) {
     const r = RANGES[range] || RANGES['1M'];
     if (!data?.open) return { head: '', dir: 'flat', pts: [], view: null, html: '<p class="ge-stock-empty">The Grand Market is not open yet.</p>' };
     const e = data.items?.[id] || null, end = Math.floor(data.at / r.unit), from = end - r.span + 1;
     const pts = (e?.[r.key] || []).filter(([b]) => b >= from && b <= end).map(([b, p, q]) => ({ t: b * r.unit, p, q }));
-    const price = e?.price ?? pts[pts.length - 1]?.p ?? null, base = pts[0]?.p, diff = price && base ? price - base : null;
+    const price = e?.price ?? pts[pts.length - 1]?.p ?? null, base = pts[0]?.p, diff = pts.length > 1 ? pts[pts.length - 1].p - base : null;
     const dir = !diff ? 'flat' : diff > 0 ? 'up' : 'down', sign = diff > 0 ? '+' : diff < 0 ? '−' : '';
-    const head = !price ? '<b>No price yet</b>' : `<b>${num(price)}</b> <span class="ge-coins">coins</span>${diff == null ? ''
-      : `<span class="ge-chg ${dir}">${sign}${num(Math.abs(diff))} (${sign}${Math.abs(diff / base * 100).toFixed(1)}%)</span><span class="ge-range-name">${r.label}</span>`}`;
+    const head = !price ? '<b>No price yet</b>' : `<b>${coins(price)}</b> <span class="ge-coins">coins</span>${diff == null ? ''
+      : `<span class="ge-chg ${dir}">${sign}${coins(Math.abs(diff))} (${sign}${Math.abs(diff / base * 100).toFixed(1)}%)</span><span class="ge-range-name">${r.label}</span>`}`;
     if (!pts.length) return { head, dir, pts, view: null, html: `<p class="ge-stock-empty">${e?.price || e?.history?.length ? `No trades in the ${r.label}. Try a longer range.` : 'No trades yet. The chart starts with the first one.'}</p>` };
     const H = 190, VH = 46, GAP = 10, XH = 22, phone = W < 480;
     const ys = pts.map(p => p.p);
@@ -121,7 +133,7 @@
     if (hi - lo < hi * 0.02) { const mid = (hi + lo) / 2; lo = mid * 0.97; hi = mid * 1.03; }
     const padY = (hi - lo) * 0.12;
     lo = Math.max(0, lo - padY); hi += padY;
-    const marks = ticks(lo, hi, phone ? 3 : 4), R = Math.max(6, ...marks.map(v => short(v).length)) * 7 + 14, L = 4, PW = W - L - R;
+    const marks = ticks(lo, hi, phone ? 3 : 4), R = Math.max(6, ...marks.map(v => coins(v, short).length)) * 7 + 14, L = 4, PW = W - L - R;
     const t0 = from * r.unit, t1 = (end + 1) * r.unit, slot = PW / r.span;
     const x = t => L + (t + r.unit / 2 - t0) / (t1 - t0) * PW, y = p => 8 + (1 - (p - lo) / (hi - lo)) * (H - 16);
     const vmax = Math.max(...pts.map(p => p.q)), bw = Math.max(1.5, Math.min(14, slot * 0.7)), vy = H + GAP;
@@ -138,7 +150,7 @@
     const last = pts[pts.length - 1];
     const html = `<svg width="${W}" height="${H + GAP + VH + XH}" viewBox="0 0 ${W} ${H + GAP + VH + XH}" role="img" aria-label="Average price and amount traded, ${r.label}">
 <defs><linearGradient id="${gid}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" class="ge-stop-top"/><stop offset="1" class="ge-stop-end"/></linearGradient></defs>
-${marks.map(v => `<line class="ge-grid" x1="${L}" x2="${L + PW}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"/><text class="ge-axis" x="${W - 4}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end">${short(v)}</text>`).join('')}
+${marks.map(v => `<line class="ge-grid" x1="${L}" x2="${L + PW}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"/><text class="ge-axis" x="${W - 4}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end">${coins(v, short)}</text>`).join('')}
 <line class="ge-base" x1="${L}" x2="${L + PW}" y1="${H}" y2="${H}"/>
 ${area ? `<path class="ge-area" d="${area}" fill="url(#${gid})"/>` : ''}<path class="ge-line" d="${line}"/>
 <circle class="ge-last" cx="${x(last.t).toFixed(1)}" cy="${y(last.p).toFixed(1)}" r="3.5"/>
@@ -151,7 +163,7 @@ ${xMarks.map(m => `<line class="ge-tick" x1="${m.x.toFixed(1)}" x2="${m.x.toFixe
     return { head, dir, pts, W, html, view: { x, y, H, W, hourly: r.unit === HOUR } };
   }
   // For tools/tests/wiki.test.js.
-  window.WIKI_MARKET = { chartView, RANGES };
+  window.WIKI_MARKET = { chartView, RANGES, change };
   let charts = 0;
 
   function liveChart(box, id, onData) {
@@ -211,7 +223,7 @@ ${xMarks.map(m => `<line class="ge-tick" x1="${m.x.toFixed(1)}" x2="${m.x.toFixe
       cross.querySelector('.ge-cross-y').setAttribute('y1', cy); cross.querySelector('.ge-cross-y').setAttribute('y2', cy);
       cross.querySelector('circle').setAttribute('cx', cx); cross.querySelector('circle').setAttribute('cy', cy);
       const when = view.hourly ? `${dayText(p.t)}, ${hourText(p.t)} – ${hourText(p.t + HOUR)}` : new Date(p.t).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' });
-      tip.innerHTML = `<div class="ge-tip-when">${esc(when)}</div><div><b>${num(p.p)}</b> coins on average</div><div>${num(p.q)} traded</div>`;
+      tip.innerHTML = `<div class="ge-tip-when">${esc(when)}</div><div><b>${coins(p.p)}</b> coins on average</div><div>${num(p.q)} traded</div>`;
       tip.hidden = false;
       // Beside the point on a wide chart; on a narrow one, over the amounts below, clear of the line and a finger.
       const tw = tip.offsetWidth, narrow = view.W < 480;
